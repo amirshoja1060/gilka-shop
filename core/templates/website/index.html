@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %} 
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django + Tailwind v4 + DaisyUI</title>
+    
+    <!-- فایل کامپایل‌شده نهایی -->
+    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+    <script>
+  (() => {
+    const themes = [
+      "gilan-mist",
+      "lahijan-heritage"
+    ];
+
+    const defaultTheme = "gilan-mist";
+
+    let selectedTheme = defaultTheme;
+
+    try {
+      const savedTheme = localStorage.getItem("theme");
+
+      if (themes.includes(savedTheme)) {
+        selectedTheme = savedTheme;
+      }
+    } catch {
+      // Local storage is unavailable
+    }
+
+    document.documentElement.dataset.theme =
+      selectedTheme;
+  })();
+</script>
+
+</head>
+<body class="bg-base-200 min-h-screen p-6">
+    <div class="card w-96 bg-base-100 shadow-xl mx-auto">
+        <div class="card-body">
+            <h2 class="card-title text-primary">جنگو + Tailwind v4!</h2>
+            <p>همه کامپوننت‌های DaisyUI کاملاً هماهنگ و بدون کانفیگ اضافی کار می‌کنن.</p>
+            <div class="card-actions justify-end">
+                <button class="btn btn-primary">کلیک کن</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+
+
+<h1 class="font-heading font-extrabold">
+  چای اصیل ایرانی
+</h1>
+
+<p class="font-body">
+  برداشت مستقیم از باغ‌های چای گیلان
+</p>
+
+<span class="font-price font-bold">
+  ۳۵۰٬۰۰۰ تومان
+</span>
+
+
+
+<p class="font-sahel">
+  این متن با فونت پیدا است.
+</p>
+
+<p >
+  این متن با فونت دانا است.
+</p>
+
+<p class="font-Estedad">
+  این متن با فونت مربع است.
+</p>
+
+
+
+
+
+
+<div class="bg-forest text-white">
+  سبز جنگلی
+</div>
+
+<div class="bg-mint text-forest">
+  سبز نعنایی
+</div>
+
+<div class="border border-olive">
+  حاشیه زیتونی
+</div>
+
+<div class="bg-golden text-forest">
+  طلایی کهربایی
+</div>
+
+
+
+<div class="bg-hero-gradient">
+  پس‌زمینه بنر اصلی
+</div>
+
+<div class="bg-primary-gradient text-primary-content">
+  گرادیان سبز جنگلی
+</div>
+
+<div class="bg-gold-gradient text-accent-content">
+  گرادیان طلایی
+</div>
+
+
+
+
+
+
+<div class="shadow-card">
+  سایه کارت
+</div>
+
+<div class="shadow-card hover:shadow-card-hover">
+  سایه کارت هنگام هاور
+</div>
+
+<header class="shadow-header">
+  سایه هدر
+</header>
+
+
+
+<h1 class="text-hero font-heading">
+  عنوان اصلی فروشگاه
+</h1>
+
+<h2 class="text-section font-heading">
+  محصولات پرفروش
+</h2>
+
+<h3 class="text-product font-heading">
+  چای سرگل بهاره
+</h3>
+
+<p class="text-description">
+  توضیحات محصول
+</p>
+
+<span class="text-price font-price">
+  ۴۵۰٬۰۰۰ تومان
+</span>
+
+<small class="text-caption">
+  برداشت بهاره گیلان
+</small>
+
+
+
+<div
+  class="fixed bottom-5 left-5 z-50
+         rounded-box border border-base-300
+         bg-base-100 p-3 shadow-xl"
+>
+
+  <label
+    for="theme-selector"
+    class="mb-2 block text-sm font-bold"
+  >
+    انتخاب تم
+  </label>
+
+  <select
+    id="theme-selector"
+    class="select select-primary w-full"
+  >
+
+    <option value="gilan-mist">
+      🌿 مه گیلان
+    </option>
+
+    <option value="lahijan-heritage">
+      🍂 اصالت لاهیجان
+    </option>
+
+  </select>
+
+</div>
+
+</html>
+
+{% endblock content %}

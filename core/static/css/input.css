@@ -1,0 +1,648 @@
+/* 1. ایمپورت کردن موتور تیل‌ویند نسخه 4 */
+@import "tailwindcss";
+
+/* 2. لود کردن پلاگین daisyUI مستقیماً در CSS */
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* 3. معرفی مسیر فایل‌های HTML جنگو برای اسکن کلاس‌ها */
+@source "../../templates/**/*.html";
+@source "../../**/templates/**/*.html";
+@source "../../**/*.py";
+
+/* =========================================================
+   THEME 01 — GILAN MIST
+   Modern / Natural / Minimal
+   ========================================================= */
+
+@plugin "daisyui/theme" {
+  name: "gilan-mist";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+
+  /* ---------------- Base Colors ---------------- */
+
+  --color-base-100: #FFFFFF;
+  --color-base-200: #F4F8F4;
+  --color-base-300: #E1EBE3;
+  --color-base-content: #18392C;
+
+  /* ---------------- Primary ---------------- */
+
+  --color-primary: #1B4332;
+  --color-primary-content: #F6FFF9;
+
+  /* ---------------- Secondary ---------------- */
+
+  --color-secondary: #74C69D;
+  --color-secondary-content: #103A29;
+
+  /* ---------------- Accent ---------------- */
+
+  --color-accent: #FFB703;
+  --color-accent-content: #302100;
+
+  /* ---------------- Neutral ---------------- */
+
+  --color-neutral: #16352A;
+  --color-neutral-content: #F0F7F2;
+
+  /* ---------------- Info ---------------- */
+
+  --color-info: #CDE9F2;
+  --color-info-content: #17465A;
+
+  /* ---------------- Success ---------------- */
+
+  --color-success: #28734D;
+  --color-success-content: #FFFFFF;
+
+  /* ---------------- Warning ---------------- */
+
+  --color-warning: #FFD166;
+  --color-warning-content: #493200;
+
+  /* ---------------- Error ---------------- */
+
+  --color-error: #BD3545;
+  --color-error-content: #FFFFFF;
+
+  /* ---------------- Border Radius ---------------- */
+
+  --radius-selector: 0.75rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+
+  /* ---------------- Element Sizes ---------------- */
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
+  /* ---------------- Visual Effects ---------------- */
+
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+
+/* =========================================================
+   THEME 02 — LAHIJAN HERITAGE
+   Premium / Traditional / Warm
+   ========================================================= */
+
+@plugin "daisyui/theme" {
+  name: "lahijan-heritage";
+  default: false;
+  prefersdark: false;
+  color-scheme: "light";
+
+  /* ---------------- Base Colors ---------------- */
+
+  --color-base-100: #FCF9F2;
+  --color-base-200: #F3EDDF;
+  --color-base-300: #E4DAC6;
+  --color-base-content: #302B22;
+
+  /* ---------------- Primary ---------------- */
+
+  --color-primary: #1B4332;
+  --color-primary-content: #FFFDF5;
+
+  /* ---------------- Secondary ---------------- */
+
+  --color-secondary: #A3B18A;
+  --color-secondary-content: #1C3022;
+
+  /* ---------------- Accent ---------------- */
+
+  --color-accent: #FFB703;
+  --color-accent-content: #382300;
+
+  /* ---------------- Neutral ---------------- */
+
+  --color-neutral: #35271F;
+  --color-neutral-content: #FAF3E5;
+
+  /* ---------------- Info ---------------- */
+
+  --color-info: #D4E5E2;
+  --color-info-content: #204B46;
+
+  /* ---------------- Success ---------------- */
+
+  --color-success: #74C69D;
+  --color-success-content: #103A29;
+
+  /* ---------------- Warning ---------------- */
+
+  --color-warning: #E9B65C;
+  --color-warning-content: #422B08;
+
+  /* ---------------- Error ---------------- */
+
+  --color-error: #AD3D36;
+  --color-error-content: #FFF8F5;
+
+  /* ---------------- Border Radius ---------------- */
+
+  --radius-selector: 0.375rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+
+  /* ---------------- Element Sizes ---------------- */
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
+  /* ---------------- Visual Effects ---------------- */
+
+  --border: 1px;
+  --depth: 1;
+  --noise: 1;
+}
+
+
+/* =========================================================
+   FONTS
+   ========================================================= */
+
+
+/* ---------------- Peyda ---------------- */
+
+@font-face {
+  font-family: "Sahel";
+
+  src: url("../fonts/sahel/Sahel.woff")
+    format("woff2");
+
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ---------------- Dana ---------------- */
+
+@font-face {
+  font-family: "Estedad";
+
+  src: url("../fonts/estedad/Estedad.woff2")
+    format("woff2");
+
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+
+/* =========================================================
+   GILAN MIST — CUSTOM DESIGN TOKENS
+   ========================================================= */
+
+:root,
+[data-theme="gilan-mist"] {
+
+  /* Typography */
+
+  --site-font-body:
+    "Sahel", Tahoma, Arial, sans-serif;
+
+  --site-font-heading:
+    "Estedad", Tahoma, Arial, sans-serif;
+
+  --site-font-price:
+    "Estedad", Tahoma, Arial, sans-serif;
+
+  /* Custom Colors */
+
+  --site-color-surface: #FFFFFF;
+  --site-color-muted: #526B5D;
+  --site-color-border: #DCE8DF;
+
+  --site-color-leaf: #A3B18A;
+  --site-color-leaf-content: #18392C;
+
+  --site-color-tea: #80502F;
+  --site-color-tea-content: #FFFFFF;
+
+  --site-color-cream: #F7F9F5;
+
+  --site-color-primary-hover: #123626;
+  --site-color-accent-hover: #EBA900;
+
+  /* Shadows */
+
+  --site-shadow-card:
+    0 4px 20px rgb(27 67 50 / 0.06);
+
+  --site-shadow-card-hover:
+    0 12px 32px rgb(27 67 50 / 0.12);
+
+  --site-shadow-header:
+    0 2px 12px rgb(27 67 50 / 0.05);
+
+  /* Gradients */
+
+  --site-gradient-hero:
+    linear-gradient(
+      135deg,
+      #F4F8F4 0%,
+      #E3F3E9 100%
+    );
+
+  --site-gradient-primary:
+    linear-gradient(
+      135deg,
+      #1B4332 0%,
+      #2D6A4F 100%
+    );
+
+  --site-gradient-gold:
+    linear-gradient(
+      135deg,
+      #FFCA3A 0%,
+      #FFB703 100%
+    );
+}
+
+
+/* =========================================================
+   LAHIJAN HERITAGE — CUSTOM DESIGN TOKENS
+   ========================================================= */
+
+[data-theme="lahijan-heritage"] {
+
+  /* Typography */
+
+  --site-font-body:
+    "Sahel", Tahoma, Arial, sans-serif;
+
+  --site-font-heading:
+    "Estedad", "Dana", Tahoma, sans-serif;
+
+  --site-font-price:
+    "Estedad", Tahoma, Arial, sans-serif;
+
+  /* Custom Colors */
+
+  --site-color-surface: #FFFCF7;
+  --site-color-muted: #706354;
+  --site-color-border: #DFD4BF;
+
+  --site-color-leaf: #74C69D;
+  --site-color-leaf-content: #103A29;
+
+  --site-color-tea: #8B4A2B;
+  --site-color-tea-content: #FFF8EE;
+
+  --site-color-cream: #F6EFDF;
+
+  --site-color-primary-hover: #102F23;
+  --site-color-accent-hover: #EAA600;
+
+  /* Shadows */
+
+  --site-shadow-card:
+    0 4px 20px rgb(53 39 31 / 0.07);
+
+  --site-shadow-card-hover:
+    0 12px 32px rgb(53 39 31 / 0.14);
+
+  --site-shadow-header:
+    0 2px 12px rgb(53 39 31 / 0.06);
+
+  /* Gradients */
+
+  --site-gradient-hero:
+    linear-gradient(
+      135deg,
+      #FCF9F2 0%,
+      #EFE5D0 100%
+    );
+
+  --site-gradient-primary:
+    linear-gradient(
+      135deg,
+      #1B4332 0%,
+      #294F39 100%
+    );
+
+  --site-gradient-gold:
+    linear-gradient(
+      135deg,
+      #FFD166 0%,
+      #FFB703 100%
+    );
+}
+
+
+/* =========================================================
+   TAILWIND CSS v4 — THEME EXTENSIONS
+   ========================================================= */
+
+@theme {
+
+  /* ---------------- Brand Colors ---------------- */
+
+  --color-forest: #1B4332;
+  --color-mint: #74C69D;
+  --color-olive: #A3B18A;
+  --color-golden: #FFB703;
+
+  /* ---------------- Additional Colors ---------------- */
+
+  --color-copper: #A66A43;
+  --color-cinnamon: #8B4A2B;
+  --color-walnut: #35271F;
+  --color-ivory: #FCF9F2;
+  --color-sage: #D8E5D3;
+
+  /* ---------------- Font Families ---------------- */
+
+  --font-peyda:
+    "Peyda", Tahoma, sans-serif;
+
+  --font-dana:
+    "Dana", Tahoma, sans-serif;
+
+  --font-morabba:
+    "Morabba", Tahoma, sans-serif;
+
+  /* ---------------- Font Sizes ---------------- */
+
+  --text-hero: clamp(2rem, 5vw, 3.5rem);
+  --text-hero--line-height: 1.5;
+
+  --text-section: clamp(1.5rem, 3vw, 2rem);
+  --text-section--line-height: 1.6;
+
+  --text-product: 1.125rem;
+  --text-product--line-height: 1.75;
+
+  --text-price: 1.25rem;
+  --text-price--line-height: 1.6;
+
+  --text-description: 1rem;
+  --text-description--line-height: 2;
+
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.8;
+}
+
+
+/* =========================================================
+   DYNAMIC TAILWIND TOKENS
+   ========================================================= */
+
+@theme inline {
+
+  /* Dynamic Fonts */
+
+  --font-sans: var(--site-font-body);
+  --font-body: var(--site-font-body);
+  --font-heading: var(--site-font-heading);
+  --font-price: var(--site-font-price);
+
+  /* Dynamic Colors */
+
+  --color-surface: var(--site-color-surface);
+  --color-muted: var(--site-color-muted);
+  --color-divider: var(--site-color-border);
+
+  --color-leaf: var(--site-color-leaf);
+  --color-leaf-content: var(--site-color-leaf-content);
+
+  --color-tea: var(--site-color-tea);
+  --color-tea-content: var(--site-color-tea-content);
+
+  --color-cream: var(--site-color-cream);
+
+  --color-primary-hover: var(--site-color-primary-hover);
+  --color-accent-hover: var(--site-color-accent-hover);
+
+  /* Dynamic Shadows */
+
+  --shadow-card: var(--site-shadow-card);
+  --shadow-card-hover: var(--site-shadow-card-hover);
+  --shadow-header: var(--site-shadow-header);
+
+  /* Dynamic Gradients */
+
+  --background-image-hero-gradient:
+    var(--site-gradient-hero);
+
+  --background-image-primary-gradient:
+    var(--site-gradient-primary);
+
+  --background-image-gold-gradient:
+    var(--site-gradient-gold);
+}
+
+
+/* =========================================================
+   GLOBAL BASE STYLES
+   ========================================================= */
+
+@layer base {
+
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+
+    font-family: var(--site-font-body);
+    font-size: 1rem;
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [data-theme] {
+    font-family: var(--site-font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--site-font-heading);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+  }
+
+  p {
+    line-height: 2;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+
+/* =========================================================
+   CUSTOM COMPONENTS
+   ========================================================= */
+
+@layer components {
+
+  /* ---------------- Main Container ---------------- */
+
+  .site-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ---------------- Section ---------------- */
+
+  .site-section {
+    @apply py-12 md:py-16 lg:py-20;
+  }
+
+  /* ---------------- Hero Title ---------------- */
+
+  .hero-title {
+    @apply font-heading text-hero font-extrabold text-primary;
+  }
+
+  /* ---------------- Section Title ---------------- */
+
+  .section-title {
+    @apply font-heading text-section font-bold text-primary;
+  }
+
+  /* ---------------- Section Description ---------------- */
+
+  .section-description {
+    @apply font-body text-description text-muted;
+  }
+
+  /* ---------------- Product Card ---------------- */
+
+  .product-card {
+    @apply relative overflow-hidden rounded-box;
+    @apply border border-divider bg-surface;
+    @apply shadow-card transition duration-300;
+  }
+
+  .product-card:hover {
+    @apply shadow-card-hover;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .product-card:hover {
+      @apply -translate-y-1;
+    }
+  }
+
+  /* ---------------- Product Title ---------------- */
+
+  .product-title {
+    @apply font-heading text-product font-bold;
+    @apply text-base-content;
+  }
+
+  /* ---------------- Product Description ---------------- */
+
+  .product-description {
+    @apply font-body text-caption text-muted;
+  }
+
+  /* ---------------- Product Price ---------------- */
+
+  .product-price {
+    @apply font-price text-price font-bold text-primary;
+  }
+
+  /* ---------------- Old Price ---------------- */
+
+  .product-old-price {
+    @apply font-price text-sm text-muted line-through;
+  }
+
+  /* ---------------- Product Image ---------------- */
+
+  .product-image {
+    @apply aspect-square w-full object-cover;
+  }
+
+  /* ---------------- Purchase Button ---------------- */
+
+  .btn-purchase {
+    @apply min-h-12 rounded-field px-6;
+    @apply bg-accent text-accent-content;
+    @apply font-body font-bold;
+    @apply transition-colors duration-200;
+  }
+
+  .btn-purchase:hover:not(:disabled) {
+    @apply bg-accent-hover;
+  }
+
+  /* ---------------- Website Header ---------------- */
+
+  .site-header {
+    @apply sticky top-0 z-50;
+    @apply border-b border-divider;
+    @apply bg-base-100 shadow-header;
+  }
+
+  /* ---------------- Website Footer ---------------- */
+
+  .site-footer {
+    @apply bg-neutral text-neutral-content;
+  }
+}

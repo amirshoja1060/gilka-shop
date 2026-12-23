@@ -1,8 +1,7 @@
-
 services:
   db:
     container_name: db
-    image:  docker-mirror.liara.ir/postgres:15-alpine
+    image: docker-mirror.liara.ir/postgres:15-alpine
     volumes:
       - ./postgres/data:/var/lib/postgresql/data
     environment:
@@ -17,13 +16,13 @@ services:
 
   backend:
     container_name: backend
-    build: 
+    build:
       context: .
       dockerfile: ./dockerfiles/dev/django/Dockerfile
     volumes:
       - ./core:/usr/src/app
     working_dir: /usr/src/app
-    command:  python manage.py runserver 0.0.0.0:8000 # django-admin startproject core .
+    command: python manage.py runserver 0.0.0.0:8000 # django-admin startproject core .
     ports:
       - 8000:8000
     environment:
@@ -31,23 +30,20 @@ services:
     restart: always
     depends_on:
       - db
-      
+
   smtp4dev:
-    image:  docker-mirror.liara.ir/rnwood/smtp4dev:v3
+    image: docker-mirror.liara.ir/rnwood/smtp4dev:v3
     restart: on-failure
     ports:
-      - '5000:80'
-      - '25:25'
-      - '143:143'
-      - '110:110'
+      - "5000:80"
+      - "25:25"
+      - "143:143"
+      - "110:110"
     volumes:
-        - smtp4dev-data:/smtp4dev
+      - smtp4dev-data:/smtp4dev
     environment:
       - ServerOptions__Urls=http://*:80
 
       - ServerOptions__HostName=smtp4dev
 volumes:
   smtp4dev-data:
-
-
-    
