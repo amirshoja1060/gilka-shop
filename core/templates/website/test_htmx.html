@@ -1,0 +1,21 @@
+
+<div class="p-10 max-w-xl mx-auto space-y-6">
+    <h1 class="text-2xl font-bold">تست ابزارها</h1>
+
+    <!-- ۱. تست DaisyUI و Tailwind -->
+    <button class="btn btn-primary">دکمه دیسی‌آی‌یو</button>
+
+    <!-- ۲. تست Alpine.js -->
+    <div x-data="{ open: false }" class="border p-4 rounded-box border-base-300">
+        <button @click="open = !open" class="btn btn-secondary">تست Alpine.js</button>
+        <p x-show="open" class="mt-2 text-success" x-transition>آلپاین با موفقیت فعال شد! 🎉</p>
+    </div>
+
+    <!-- ۳. تست HTMX (یک درخواست ساده) -->
+    <div class="border p-4 rounded-box border-base-300">
+        <button hx-get="{% url 'website:test' %}" hx-target="#htmx-result" class="btn btn-accent">
+            تست HTMX
+        </button>
+        <div id="htmx-result" class="mt-2"></div>
+    </div>
+</div>

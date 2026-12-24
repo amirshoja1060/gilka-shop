@@ -12,3 +12,7 @@ class ContactView(TemplateView):
 
 class AboutView(TemplateView):
     template_name = 'website/about.html'
+
+
+class TestView(TemplateView):
+    template_name = 'website/test_htmx.html'
