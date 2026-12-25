@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="my-light">
+<html lang="fa" dir="rtl" data-theme="gilan-mist">
     <head>
 
         <meta charset="UTF-8">
@@ -15,9 +15,11 @@
 
     </head>
     <body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' class="bg-base-100 text-base-content min-h-screen">
+        {% block header %}
+            {% include 'website/include/_header.html' %}
+        {% endblock header %}
 
         {% block content %}
-
         {% endblock content %}
 
 

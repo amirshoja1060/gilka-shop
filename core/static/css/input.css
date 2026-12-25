@@ -1,5 +1,7 @@
 /* 1. ایمپورت کردن موتور تیل‌ویند نسخه 4 */
 @import "tailwindcss";
+@import "./_hero.css";
+@import "./grades.css";
 
 /* 2. لود کردن پلاگین daisyUI مستقیماً در CSS */
 @plugin "daisyui" {
@@ -267,6 +269,8 @@
       #FFCA3A 0%,
       #FFB703 100%
     );
+
+  --site-header-height: calc(5rem + 1px);
 }
 
 
@@ -337,9 +341,10 @@
       #FFD166 0%,
       #FFB703 100%
     );
+  --site-header-height: calc(5rem + 1px);
 }
 
-
+  
 /* =========================================================
    TAILWIND CSS v4 — THEME EXTENSIONS
    ========================================================= */
@@ -360,17 +365,6 @@
   --color-walnut: #35271F;
   --color-ivory: #FCF9F2;
   --color-sage: #D8E5D3;
-
-  /* ---------------- Font Families ---------------- */
-
-  --font-peyda:
-    "Peyda", Tahoma, sans-serif;
-
-  --font-dana:
-    "Dana", Tahoma, sans-serif;
-
-  --font-morabba:
-    "Morabba", Tahoma, sans-serif;
 
   /* ---------------- Font Sizes ---------------- */
 
@@ -452,6 +446,7 @@
   html {
     direction: rtl;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {

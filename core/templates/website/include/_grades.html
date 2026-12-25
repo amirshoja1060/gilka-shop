@@ -1,0 +1,42 @@
+{% load static %}
+<section id="gilka-teas" dir="rtl" aria-labelledby="gt-title" x-data="{
+  grades: [
+    { name:'سرگل (ممتاز)', note:'طعم اصیل و مطبوع، رنگ تیره و شفاف', photo:'{% static 'images/gilka-0.webp' %}', prices:[480000,920000] },
+    { name:'قلم یک', note:'عطر دلنشین، طعم ملایم و اصیل', photo:'{% static 'images/gilka-1.webp' %}', prices:[390000,750000] },
+    { name:'قلم دو', note:'عطر قوی و طبیعی، طعم ماندگار', photo:'{% static 'images/gilka-2.webp' %}', prices:[320000,610000] }
+  ],
+  weights:['۵۰۰ گرم','۱ کیلوگرم'], g:0, w:0, counts:{},
+  get tea(){return this.grades[this.g]},
+  get key(){return this.g+'-'+this.w},
+  get qty(){return this.counts[this.key] || 0},
+  fa(n){return n.toLocaleString('fa-IR')}
+}">
+ <div class="site-container gt-wrap">
+  <div class="gt-info">
+   <small class="gt-tag">چای سیاه گیلکا</small>
+   <h2 id="gt-title">چای دلخواهت رو انتخاب کن</h2>
+   <div class="gt-options" role="group" aria-label="درجه چای">
+    <template x-for="(item,i) in grades" :key="i">
+     <button type="button" :aria-pressed="g===i" @click="g=i">
+      <i aria-hidden="true"></i><strong x-text="item.name"></strong><span x-text="item.note"></span>
+     </button>
+    </template>
+   </div>
+   <div class="gt-weight" role="group" aria-label="وزن بسته">
+    <b>وزن بسته</b>
+    <template x-for="(weight,i) in weights" :key="i"><button type="button" :aria-pressed="w===i" @click="w=i" x-text="weight"></button></template>
+   </div>
+   <div class="gt-buy">
+    <div aria-live="polite"><small x-text="qty>1?'جمع آزمایشی':'قیمت نمونه'"></small><strong x-text="fa(tea.prices[w]*Math.max(1,qty))"></strong> تومان</div>
+    <button type="button" x-show="!qty" @click="counts[key]=1"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l2 13H3zM9 11V6a3 3 0 0 1 6 0v5"/></svg>افزودن به سبد</button>
+    <div class="gt-counter" x-show="qty" style="display:none"><button type="button" aria-label="افزایش تعداد" @click="counts[key]++">+</button><output x-text="fa(qty)"></output><button type="button" aria-label="کاهش تعداد" @click="counts[key]--">−</button></div>
+   </div>
+   <small class="gt-demo">نسخهٔ آزمایشی · سبد خرید با بارگذاری مجدد خالی می‌شود.</small>
+  </div>
+  <figure class="gt-stage">
+   <div class="gt-orbit" aria-hidden="true"><span>✦</span><span>✦</span></div>
+   <img :src="tea.photo" :alt="'نمونه بسته‌بندی چای '+tea.name" width="760" height="988" loading="lazy">
+   <figcaption><span x-text="tea.name"></span> · <span x-text="weights[w]"></span></figcaption>
+  </figure>
+ </div>
+</section>

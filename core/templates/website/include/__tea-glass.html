@@ -1,0 +1,186 @@
+<svg class="tea-scene" :data-tea="tea.kind || 'black'" viewBox="0 0 640 595" role="img" aria-label="استکان کمرباریک چای داغ با برگ‌های سبز روی نعلبکی طلایی">
+<defs>
+<linearGradient id="gilka-gold" >
+<stop offset="0%" stop-color="var(--site-color-tea)" stop-opacity="1"/>
+<stop offset="6%" stop-color="var(--color-warning)" stop-opacity="1"/>
+<stop offset="20%" stop-color="color-mix(in srgb, var(--color-warning) 55%, var(--site-color-tea))" stop-opacity="1"/>
+<stop offset="32%" stop-color="var(--site-color-cream)" stop-opacity="1"/>
+<stop offset="49%" stop-color="color-mix(in srgb, var(--color-warning) 55%, var(--site-color-tea))" stop-opacity="1"/>
+<stop offset="61%" stop-color="var(--site-color-tea)" stop-opacity="1"/>
+<stop offset="80%" stop-color="color-mix(in srgb, var(--color-warning) 55%, var(--site-color-tea))" stop-opacity="1"/>
+<stop offset="91%" stop-color="var(--site-color-cream)" stop-opacity="1"/>
+<stop offset="100%" stop-color="var(--site-color-tea)" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="gilka-glass" >
+<stop offset="0%" stop-color="var(--site-color-cream)" stop-opacity=".8"/>
+<stop offset="1%" stop-color="var(--site-color-surface)" stop-opacity=".15"/>
+<stop offset="4%" stop-color="rgb(from var(--site-color-leaf-content) calc(r * .5) calc(g * .5) calc(b * .5))" stop-opacity=".5"/>
+<stop offset="7%" stop-color="var(--site-color-surface)" stop-opacity=".23"/>
+<stop offset="10%" stop-color="var(--site-color-surface)" stop-opacity=".01"/>
+<stop offset="16%" stop-color="var(--site-color-surface)" stop-opacity=".3"/>
+<stop offset="20%" stop-color="var(--site-color-surface)" stop-opacity=".04"/>
+<stop offset="28%" stop-color="var(--site-color-surface)" stop-opacity=".16"/>
+<stop offset="35%" stop-color="var(--site-color-surface)" stop-opacity="0"/>
+<stop offset="67%" stop-color="var(--site-color-surface)" stop-opacity="0"/>
+<stop offset="79%" stop-color="var(--color-accent-content)" stop-opacity=".38"/>
+<stop offset="86%" stop-color="var(--site-color-surface)" stop-opacity=".07"/>
+<stop offset="94%" stop-color="var(--site-color-surface)" stop-opacity=".35"/>
+<stop offset="97%" stop-color="var(--color-accent-content)" stop-opacity=".6"/>
+<stop offset="100%" stop-color="var(--site-color-surface)" stop-opacity=".9"/>
+</linearGradient>
+<linearGradient id="gilka-liquid" x2="0" y2="1">
+<stop offset="0%" stop-color="var(--top)" stop-opacity="1"/>
+<stop offset="18%" stop-color="var(--middle)" stop-opacity="1"/>
+<stop offset="44%" stop-color="var(--deep)" stop-opacity="1"/>
+<stop offset="72%" stop-color="var(--deep)" stop-opacity="1"/>
+<stop offset="93%" stop-color="var(--middle)" stop-opacity="1"/>
+<stop offset="100%" stop-color="var(--top)" stop-opacity="1"/>
+</linearGradient>
+<radialGradient id="gilka-inner" cy="43%" r="58%">
+<stop offset="0%" stop-color="var(--deep)" stop-opacity="1"/>
+<stop offset="47%" stop-color="var(--deep)" stop-opacity=".6"/>
+<stop offset="82%" stop-color="var(--middle)" stop-opacity=".45"/>
+<stop offset="98%" stop-color="var(--top)" stop-opacity="1"/>
+</radialGradient>
+<radialGradient id="gilka-surface" cy="65%" r="64%">
+<stop offset="0%" stop-color="var(--deep)" stop-opacity="1"/>
+<stop offset="62%" stop-color="var(--middle)" stop-opacity="1"/>
+<stop offset="88%" stop-color="var(--top)" stop-opacity="1"/>
+<stop offset="100%" stop-color="var(--middle)" stop-opacity="1"/>
+</radialGradient>
+<radialGradient id="gilka-plate" >
+<stop offset="0%" stop-color="rgb(from var(--site-color-leaf-content) calc(r * .5) calc(g * .5) calc(b * .5))" stop-opacity="1"/>
+<stop offset="46%" stop-color="var(--site-color-primary-hover)" stop-opacity="1"/>
+<stop offset="60%" stop-color="rgb(from var(--site-color-leaf-content) calc(r * .5) calc(g * .5) calc(b * .5))" stop-opacity="1"/>
+<stop offset="78%" stop-color="var(--color-primary)" stop-opacity="1"/>
+<stop offset="85%" stop-color="color-mix(in srgb, var(--color-primary) 60%, var(--site-color-leaf))" stop-opacity="1"/>
+<stop offset="90%" stop-color="var(--site-color-primary-hover)" stop-opacity="1"/>
+<stop offset="97%" stop-color="rgb(from var(--site-color-leaf-content) calc(r * .5) calc(g * .5) calc(b * .5))" stop-opacity="1"/>
+<stop offset="100%" stop-color="var(--site-color-tea)" stop-opacity="1"/>
+</radialGradient>
+<radialGradient id="gilka-shadow" >
+<stop offset="0%" stop-color="rgb(from var(--site-color-leaf-content) calc(r * .5) calc(g * .5) calc(b * .5))" stop-opacity="1"/>
+<stop offset="58%" stop-color="rgb(from var(--site-color-leaf-content) calc(r * .5) calc(g * .5) calc(b * .5))" stop-opacity=".8"/>
+<stop offset="100%" stop-color="rgb(from var(--site-color-leaf-content) calc(r * .5) calc(g * .5) calc(b * .5))" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="gilka-light" >
+<stop offset="0%" stop-color="var(--color-accent)" stop-opacity=".29"/>
+<stop offset="100%" stop-color="var(--color-accent)" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="gilka-leafA" x2=".4" y2="1">
+<stop offset="0%" stop-color="var(--color-secondary)" stop-opacity="1"/>
+<stop offset="40%" stop-color="color-mix(in srgb, var(--color-primary) 60%, var(--site-color-leaf))" stop-opacity="1"/>
+<stop offset="86%" stop-color="var(--color-primary)" stop-opacity="1"/>
+<stop offset="100%" stop-color="var(--site-color-primary-hover)" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="gilka-leafB" x2=".3" y2="1">
+<stop offset="0%" stop-color="var(--color-secondary)" stop-opacity="1"/>
+<stop offset="58%" stop-color="var(--color-primary)" stop-opacity="1"/>
+<stop offset="100%" stop-color="rgb(from var(--site-color-leaf-content) calc(r * .5) calc(g * .5) calc(b * .5))" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="gilka-smoke" x2="0" y2="1">
+<stop offset="0%" stop-color="var(--site-color-surface)" stop-opacity="0"/>
+<stop offset="37%" stop-color="var(--site-color-cream)" stop-opacity=".5"/>
+<stop offset="83%" stop-color="var(--site-color-surface)" stop-opacity=".72"/>
+<stop offset="100%" stop-color="var(--site-color-surface)" stop-opacity="0"/>
+</linearGradient>
+<filter id="gilka-soft" x="-100%" width="300%" y="-30%" height="160%">
+<feGaussianBlur stdDeviation="4"/>
+</filter>
+<g id="gilka-leaf">
+<path d="M0 0Q39-69 135-28Q69-19 0 0" fill="url(#gilka-leafA)"/>
+<path d="M0 0Q69-19 135-28Q61 31 0 0" fill="url(#gilka-leafB)"/>
+<path d="M-9 5Q40-19 130-27M23-7l14-20M38-11l18-22M54-15l21-19M68-18l25-15M84-21l22-10M22-6L51 5M39-11L72 0M57-15L87-6M75-19L102-14M90-21L115-19" stroke="var(--site-color-leaf)" opacity=".55" stroke-width=".8" fill="none"/>
+</g>
+<path id="gilka-star" d="M0-14Q1-1 10 0Q1 1 0 14Q-1 1-10 0Q-1-1 0-14" fill="var(--color-warning)"/>
+</defs>
+<circle cx="320" cy="300" r="245" fill="url(#gilka-light)"/>
+<g fill="none" stroke="var(--color-warning)">
+<circle cx="320" cy="300" r="222" opacity=".33" stroke-width=".8"/>
+<circle cx="320" cy="300" r="234" opacity=".32" stroke-width="1.4" stroke-dasharray="1 8"/>
+</g>
+<use href="#gilka-star" transform="translate(147 161)"/>
+<use href="#gilka-star" transform="translate(503 174) scale(.7)"/>
+<use href="#gilka-star" transform="translate(545 308) scale(1.2)"/>
+<circle cx="108" cy="367" r="2" fill="var(--color-warning)" opacity="0.84"/>
+<circle cx="395" cy="81" r="0.8" fill="var(--color-warning)" opacity="0.56"/>
+<circle cx="113" cy="300" r="1.6" fill="var(--color-warning)" opacity="0.84"/>
+<circle cx="340" cy="136" r="1.6" fill="var(--color-warning)" opacity="0.84"/>
+<circle cx="132" cy="392" r="1.6" fill="var(--color-warning)" opacity="0.56"/>
+<circle cx="186" cy="253" r="1.6" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="433" cy="77" r="1" fill="var(--color-warning)" opacity="0.84"/>
+<circle cx="554" cy="346" r="1" fill="var(--color-warning)" opacity="0.56"/>
+<circle cx="134" cy="185" r="0.8" fill="var(--color-warning)" opacity="0.84"/>
+<circle cx="137" cy="281" r="0.8" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="507" cy="87" r="1" fill="var(--color-warning)" opacity="0.84"/>
+<circle cx="173" cy="325" r="1" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="441" cy="156" r="1.6" fill="var(--color-warning)" opacity="0.84"/>
+<circle cx="197" cy="178" r="1.6" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="517" cy="251" r="1" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="448" cy="201" r="0.8" fill="var(--color-warning)" opacity="0.56"/>
+<circle cx="396" cy="182" r="0.8" fill="var(--color-warning)" opacity="0.56"/>
+<circle cx="542" cy="287" r="0.8" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="296" cy="173" r="2" fill="var(--color-warning)" opacity="0.56"/>
+<circle cx="280" cy="75" r="2" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="469" cy="222" r="1" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="523" cy="194" r="1" fill="var(--color-warning)" opacity="0.56"/>
+<circle cx="342" cy="86" r="1.6" fill="var(--color-warning)" opacity="0.56"/>
+<circle cx="455" cy="192" r="1.6" fill="var(--color-warning)" opacity="0.84"/>
+<circle cx="455" cy="147" r="1" fill="var(--color-warning)" opacity="0.56"/>
+<circle cx="527" cy="386" r="1" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="131" cy="320" r="1" fill="var(--color-warning)" opacity="0.84"/>
+<circle cx="78" cy="390" r="1" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="438" cy="146" r="1.6" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="169" cy="128" r="2" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="193" cy="194" r="1" fill="var(--color-warning)" opacity="0.56"/>
+<circle cx="89" cy="239" r="1.6" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="77" cy="84" r="1" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="148" cy="311" r="2" fill="var(--color-warning)" opacity="0.35"/>
+<circle cx="458" cy="321" r="1.6" fill="var(--color-warning)" opacity="0.84"/>
+<ellipse cx="319" cy="491" rx="313" ry="70" fill="url(#gilka-shadow)"/>
+<use href="#gilka-leaf" transform="translate(462 434) rotate(-53) scale(1.1)"/>
+<use href="#gilka-leaf" transform="translate(460 437) rotate(-16) scale(1.14)"/>
+<path d="M86 450Q112 512 320 518T554 450" fill="url(#gilka-glass)" stroke="url(#gilka-gold)" stroke-width="3"/>
+<ellipse cx="320" cy="449" rx="234" ry="57" fill="url(#gilka-plate)" stroke="url(#gilka-gold)" stroke-width="5"/>
+<ellipse cx="320" cy="449" rx="216" ry="49" fill="none" stroke="url(#gilka-gold)" stroke-width="1.4"/>
+<ellipse cx="320" cy="452" rx="149" ry="37" fill="url(#gilka-shadow)" stroke="url(#gilka-gold)" opacity=".7"/>
+<ellipse cx="320" cy="450" rx="106" ry="27" fill="rgb(from var(--site-color-leaf-content) calc(r * .5) calc(g * .5) calc(b * .5))" stroke="url(#gilka-glass)" stroke-width="5"/>
+<path d="M211 203C210 256 251 279 230 349C211 412 222 464 320 466C418 464 429 412 410 349C389 279 430 256 429 203" fill="var(--site-color-border)" fill-opacity=".13" stroke="url(#gilka-gold)" stroke-width="2"/>
+<ellipse cx="320" cy="436" rx="87" ry="24" fill="url(#gilka-glass)" stroke="var(--color-warning)" stroke-opacity=".6"/>
+<path id="gilka-drink" d="M222 232C233 269 256 292 235 359C219 419 245 442 320 444C395 442 421 419 405 359C384 292 407 269 418 232Z" fill="url(#gilka-liquid)"/>
+<use href="#gilka-drink" fill="none" opacity=".1"/>
+<path d="M222 232C233 269 256 292 235 359C219 419 245 442 320 444C395 442 421 419 405 359C384 292 407 269 418 232Z" fill="url(#gilka-inner)" opacity=".65"/>
+<ellipse cx="320" cy="232" rx="98" ry="19" fill="url(#gilka-surface)" stroke="var(--top)" stroke-width="1.5"/>
+<path d="M211 203C210 256 251 279 230 349C211 412 222 464 320 466C418 464 429 412 410 349C389 279 430 256 429 203Q320 239 211 203" fill="url(#gilka-glass)"/>
+<g fill="none" stroke-linecap="round">
+<path d="M245 219C250 243 261 262 262 287M261 343Q240 397 254 417" stroke="var(--site-color-surface)" opacity=".44" stroke-width="7"/>
+<path d="M237 220Q239 234 249 254M250 347Q236 390 244 409M409 216Q406 238 395 253M394 344Q412 407 394 422" stroke="var(--site-color-surface)" opacity=".8" stroke-width="2"/>
+<path d="M228 253Q320 287 412 253M229 258Q320 292 411 258" stroke="url(#gilka-gold)" stroke-width="2"/>
+<path d="M226 418C241 463 399 463 414 418" stroke="url(#gilka-gold)" stroke-width="4"/>
+<ellipse cx="320" cy="203" rx="109" ry="21" stroke="url(#gilka-gold)" stroke-width="4"/>
+<path d="M213 203C216 229 424 229 427 203" stroke="var(--site-color-surface)" opacity=".7" stroke-width="1.3"/>
+</g>
+<g fill="url(#gilka-smoke)" filter="url(#gilka-soft)">
+<g class="wisp" style="animation-delay:-0s">
+<path transform="translate(317 239) scale(1)" d="M0 0C52-58-81-79 21-161C-53-78 69-65 0 0"/>
+</g>
+<g class="wisp" style="animation-delay:-1.9s">
+<path transform="translate(272 239) scale(0.76)" d="M0 0C52-58-81-79 21-161C-53-78 69-65 0 0"/>
+</g>
+<g class="wisp" style="animation-delay:-3.6s">
+<path transform="translate(358 239) scale(0.82)" d="M0 0C52-58-81-79 21-161C-53-78 69-65 0 0"/>
+</g>
+<g class="wisp" style="animation-delay:-2.65s">
+<path transform="translate(315 239) scale(1.14)" d="M0 0C52-58-81-79 21-161C-53-78 69-65 0 0"/>
+</g>
+<g class="wisp" style="animation-delay:-4.6s">
+<path transform="translate(278 239) scale(0.67)" d="M0 0C52-58-81-79 21-161C-53-78 69-65 0 0"/>
+</g>
+<g class="wisp" style="animation-delay:-0.9s">
+<path transform="translate(360 239) scale(0.7)" d="M0 0C52-58-81-79 21-161C-53-78 69-65 0 0"/>
+</g>
+</g>
+<use href="#gilka-leaf" transform="translate(202 491) rotate(224) scale(1.07 1.4)"/>
+<use href="#gilka-leaf" transform="translate(196 491) rotate(187) scale(1.19 1.15)"/>
+<use href="#gilka-leaf" transform="translate(205 485) rotate(154) scale(.92 1.05)"/>
+</svg>
