@@ -2,6 +2,7 @@
 @import "tailwindcss";
 @import "./_hero.css";
 @import "./grades.css";
+@import "./origin.css";
 
 /* 2. لود کردن پلاگین daisyUI مستقیماً در CSS */
 @plugin "daisyui" {

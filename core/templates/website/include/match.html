@@ -1,0 +1,47 @@
+<section id="gilka-match" dir="rtl" aria-labelledby="gm-title" x-data="{
+  pick: null,
+  choices: [
+    { taste:'رنگ تیره و شفاف', hint:'اول به رنگ چای نگاه می‌کنم', grade:'سرگل (ممتاز)', why:'سرگل با رنگ تیره و شفافش همون جلوه‌ای رو داره که توی استکان دوست داری.' },
+    { taste:'طعم ملایم', hint:'یه چای خوش‌عطر و ملایم می‌خوام', grade:'قلم یک', why:'قلم یک عطر دلنشینی داره و طعم ملایمش با سلیقه‌ات جور درمیاد.' },
+    { taste:'عطر قوی', hint:'دوست دارم طعمش موندگار باشه', grade:'قلم دو', why:'قلم دو عطر طبیعی قوی‌تری داره و بعد از هر جرعه، طعمش روی زبون می‌مونه.' }
+  ],
+  get result(){ return this.choices[this.pick] }
+}">
+  <div class="site-container">
+    <div class="gm-panel">
+      <span class="gm-tag">راهنمای انتخاب چای</span>
+      <h2 id="gm-title">کدوم چای به سلیقه‌ات می‌خوره؟</h2>
+      <p id="gm-prompt">توی یه استکان چای، کدوم ویژگی برات مهم‌تره؟</p>
+      <div class="gm-options" role="group" aria-labelledby="gm-prompt">
+        <template x-for="(item,i) in choices" :key="item.grade">
+          <button type="button" :aria-pressed="pick===i" @click="pick=i">
+            <svg viewBox="0 0 64 64" width="62" height="62" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g x-show="i===0">
+                <path d="M17 30Q31 25 47 30L43 46Q32 51 21 46Z" fill="currentColor" opacity=".32" stroke="none"/>
+                <path d="M13 18H51L45 47Q32 53 19 47ZM49 24C67 18 60 40 47 39M16 30Q31 25 48 30M10 54Q32 60 54 54M25 8v4m-8-2 2 3m14-3-2 3"/>
+              </g>
+              <g x-show="i===1">
+                <path d="M14 46Q6 17 54 8Q55 52 20 49" fill="currentColor" opacity=".2"/>
+                <path d="M14 46Q6 17 54 8Q55 52 20 49M7 57L44 19M23 41L22 28M31 33L43 32"/>
+              </g>
+              <g x-show="i===2">
+                <path d="M12 34H52Q49 52 32 52T12 34" fill="currentColor" opacity=".2"/>
+                <path d="M12 34H52Q49 52 32 52T12 34ZM52 36Q64 33 58 43Q55 47 47 46M14 56H50M20 27C12 18 27 18 21 10M32 27C22 16 40 15 33 5M44 27C36 18 51 18 45 10"/>
+              </g>
+            </svg>
+            <span><strong x-text="item.taste"></strong><small x-text="item.hint"></small></span>
+            <i aria-hidden="true"></i>
+          </button>
+        </template>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <template x-if="result">
+          <div class="gm-answer">
+            <div><strong x-text="'پیشنهاد گیلکا: '+result.grade"></strong><p x-text="result.why"></p></div>
+            <a href="#gilka-teas" @click="$dispatch('gilka-pick', result.grade)">انتخاب وزن و دیدن قیمت <span aria-hidden="true">↑</span></a>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</section>

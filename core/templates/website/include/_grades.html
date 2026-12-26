@@ -1,5 +1,12 @@
 {% load static %}
-<section id="gilka-teas" dir="rtl" aria-labelledby="gt-title" x-data="{
+<section id="gilka-teas" dir="rtl" aria-labelledby="gt-title" @gilka-pick.window="
+    const index = grades.findIndex(
+        item => item.name === $event.detail
+    );
+
+    if (index !== -1) g = index
+"
+ x-data="{
   grades: [
     { name:'سرگل (ممتاز)', note:'طعم اصیل و مطبوع، رنگ تیره و شفاف', photo:'{% static 'images/gilka-0.webp' %}', prices:[480000,920000] },
     { name:'قلم یک', note:'عطر دلنشین، طعم ملایم و اصیل', photo:'{% static 'images/gilka-1.webp' %}', prices:[390000,750000] },

@@ -2136,6 +2136,136 @@
     font-size: .88rem;
   }
 }
+#gilka-origin {
+  background: var(--color-base-200);
+  color: var(--color-base-content);
+  font-family: var(--site-font-body);
+  padding: clamp(3rem,6vw,6rem) 5%;
+}
+#gilka-origin .go-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  gap: 7%;
+  max-width: 73rem;
+  margin: auto;
+}
+#gilka-origin .go-copy {
+  min-width: 0;
+}
+#gilka-origin .go-label,#gilka-origin a,#gilka-origin .go-art span {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+#gilka-origin .go-label:before {
+  content: '';
+  width: 2.8rem;
+  height: 3px;
+  background: var(--color-accent);
+}
+#gilka-origin h2 {
+  font: 850 clamp(1.65rem,3.1vw,2.9rem)/1.6 var(--site-font-heading);
+  margin: .65rem 0;
+  color: var(--color-primary);
+}
+#gilka-origin p {
+  font-size: 1rem;
+  line-height: 2.05;
+  color: var(--site-color-muted);
+  margin: 0 0 1rem;
+}
+#gilka-origin details {
+  border-bottom: 1px solid var(--site-color-border);
+}
+#gilka-origin summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  font: bold 1.06rem/1.7 var(--site-font-heading);
+}
+#gilka-origin summary::-webkit-details-marker {
+  display: none;
+}
+#gilka-origin summary:after {
+  content: '+';
+  font: 1.4rem/2rem Arial;
+  text-align: center;
+  width: 2rem;
+  border-radius: 50%;
+  background: var(--color-base-100);
+}
+#gilka-origin details[open] summary:after {
+  content: '−';
+  background: var(--color-primary);
+  color: var(--color-primary-content);
+}
+#gilka-origin a {
+  margin-top: 1.5rem;
+  text-decoration: none;
+  padding: .5rem 0;
+  border-bottom: 2px solid var(--color-accent);
+}
+#gilka-origin :is(a,summary):hover {
+  color: var(--site-color-tea);
+}
+#gilka-origin :focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+#gilka-origin .go-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 48% 48% 2rem 2rem / 40% 40% 2rem 2rem;
+  background: var(--color-base-100);
+  box-shadow: var(--site-shadow-card);
+}
+#gilka-origin .go-art>svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#gilka-origin .go-art span {
+  position: absolute;
+  bottom: 6%;
+  left: 6%;
+  background: var(--color-base-100);
+  padding: .55rem 1rem;
+  border-radius: 2rem;
+  font-size: .9rem;
+  gap: .4rem;
+}
+@media (max-width:52rem) {
+  #gilka-origin .go-wrap {
+    grid-template-columns: 100%;
+    gap: 2rem;
+    max-width: 34rem;
+  }
+  #gilka-origin .go-art {
+    grid-row: 1;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #gilka-origin .go-mist {
+    animation: go-float 14s ease-in-out infinite alternate;
+  }
+  #gilka-origin .go-art>svg {
+    transition: transform .8s;
+  }
+  #gilka-origin .go-art:hover>svg {
+    transform: scale(1.035);
+  }
+}
+@keyframes go-float {
+  to {
+    transform: translateX(38px);
+  }
+}
 @font-face {
   font-family: "Sahel";
   src: url("../fonts/sahel/Sahel.woff") format("woff2");
