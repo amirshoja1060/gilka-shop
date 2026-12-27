@@ -6,9 +6,9 @@
     index: 0,
     paused: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     teas: [
-      {name: 'چای سیاه بهاره', kind: 'black', guide: 'برای هر استکان، یک قاشق چای‌خوری چای در قوری گرم بریز. آب تازه‌جوش را اضافه کن و بگذار ۱۰ تا ۱۵ دقیقه روی بخار کتری دم بکشد.'},
-      {name: 'چای سبز ایرانی', kind: 'green', guide: 'برای هر فنجان، یک قاشق چای‌خوری برگ چای سبز را با آب حدود ۸۰ درجه دم کن. بعد از ۲ تا ۳ دقیقه چای را صاف کن.'},
-      {name: 'چای قلم پاییزه', kind: 'autumn', guide: 'برای هر استکان، یک قاشق چای‌خوری پُر چای قلم را با آب تازه‌جوش در قوری بریز و حدود ۱۵ تا ۲۰ دقیقه روی بخار ملایم دم کن.'}
+      {name:'سرگل (ممتاز)', kind:'black'},
+      {name:'قلم یک', kind:'autumn'},
+      {name:'قلم دو', kind:'black'}
     ],
     get tea() { return this.teas[this.index] },
     step(delta) { this.index = (this.index + delta + this.teas.length) % this.teas.length }
@@ -22,22 +22,14 @@
   {% if hero_teas %}{{ hero_teas|json_script:"gilka-hero-data" }}{% endif %}
   <div class="tea-inner">
     <div class="tea-copy">
-      <div class="tea-tag">از باغ‌های چای لاهیجان</div>
+      <div class="tea-tag">چای لنگرود، مستقیم از گیلان</div>
       <h1>یک استکان<span>آرامشِ ناب</span></h1>
       <p>
         چند دقیقه برای خودت وقت بگذار. چای ایرانی دم کن و بگذار عطر برگ‌های
         تازه، خستگی روز را ببرد.
       </p>
       <div class="tea-actions">
-        <a href="#gilka-teas" class="tea-primary">
-          انتخاب چای
-
-          <svg viewBox="0 0 24 24">
-          <path d="M21 12H3m7-7-7 7 7 7"/>
-          </svg>
-        </a>
-
-        <!-- <button
+        <button
           type="button"
           class="tea-primary"
           @click="$refs.choose.showModal()"
@@ -45,8 +37,8 @@
           انتخاب چای<svg viewBox="0 0 24 24">
             <path d="M21 12H3m7-7-7 7 7 7" />
           </svg>
-        </button> -->
-        <button type="button" @click="$refs.brew.showModal()">
+        </button>
+        <button type="button" @click="$dispatch('gilka-brew-select', tea.name); document.getElementById('gilka-brew').focus()">
           <svg viewBox="0 0 24 24">
             <path
               d="M3 8h14v5a7 7 0 0 1-14 0zM17 9h2a3 3 0 0 1 0 6h-2M2 21h18M7 5q2-1 0-3m6 3q2-1 0-3"
@@ -70,7 +62,7 @@
       <div class="tea-select">
         <button type="button" @click="step(-1)" aria-label="چای قبلی">
           <svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7" /></svg></button
-        ><strong x-text="tea.name" aria-live="polite">چای سیاه بهاره</strong
+        ><strong x-text="tea.name" aria-live="polite">سرگل (ممتاز)</strong
         ><button type="button" @click="step(1)" aria-label="چای بعدی">
           <svg viewBox="0 0 20 20"><path d="m13 3-7 7 7 7" /></svg>
         </button>
@@ -85,10 +77,5 @@
       </template>
       <button type="submit">بستن</button>
     </form>
-  </dialog>
-  <dialog x-ref="brew" aria-label="راهنمای دم‌آوری">
-    <h2 x-text="'دم‌آوری ' + tea.name"></h2>
-    <p x-text="tea.guide"></p>
-    <form method="dialog"><button type="submit">بستن</button></form>
   </dialog>
 </section>

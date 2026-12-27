@@ -3,6 +3,9 @@
 @import "./_hero.css";
 @import "./grades.css";
 @import "./origin.css";
+@import "./_match.css";
+@import "./_brew.css";
+@import "./magazine.css";
 
 /* 2. لود کردن پلاگین daisyUI مستقیماً در CSS */
 @plugin "daisyui" {

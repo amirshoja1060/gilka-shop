@@ -1,0 +1,101 @@
+<section id="gilka-brew" dir="rtl" aria-labelledby="gb-title" tabindex="-1"
+  x-data="{
+    teas: [{name:'ممتاز', min:10}, {name:'قلم یک', min:12}, {name:'قلم دو', min:15}],
+    selected: 0, cups: 2, extra: 0, left: 0, end: 0, interval: null,
+    get grade() { return this.teas[this.selected] },
+    get minutes() { return this.grade.min + this.extra },
+    init() { this.reset() },
+    fa(n) { return n.toLocaleString('fa-IR') },
+    get clock() { return [Math.floor(this.left/60), this.left%60].map(n => this.fa(n).padStart(2,'۰')).join(':') },
+    stop() { clearInterval(this.interval); this.interval = null; this.end = 0 },
+    reset(i = this.selected) { this.stop(); this.selected = i; this.extra = 0; this.left = this.minutes * 60 },
+    suggest(name) {
+      const i = this.teas.findIndex(t => name === t.name || (t.name === 'ممتاز' && name === 'سرگل (ممتاز)'));
+      if (i >= 0 && !this.end && this.left === this.minutes * 60) this.reset(i)
+    },
+    tick() {
+      if (!this.end) return;
+      this.left = Math.max(0, Math.ceil((this.end - Date.now())/1000));
+      if (!this.left) this.stop()
+    },
+    toggle() {
+      if (this.end) { this.tick(); this.stop(); return }
+      if (!this.left) { this.extra++; this.left = 60 }
+      this.end = Date.now() + this.left * 1000;
+      this.interval = setInterval(() => this.tick(), 250)
+    },
+    destroy() { this.stop() }
+  }" @visibilitychange.document="tick()" @gilka-brew-select.window="suggest($event.detail)" @gilka-pick.window="suggest($event.detail)">
+  <div class="site-container">
+    <div class="gb-grid">
+      <div class="gb-recipe">
+        <span class="gb-label">راهنمای دم‌آوری چای سیاه</span>
+        <h2 id="gb-title">راز یک فنجان چای خوش‌دم</h2>
+        <p>برای هر نفر یک استکان ۱۵۰ میلی‌لیتری در نظر گرفتیم.</p>
+        <div class="gb-count">
+          <strong>برای چند نفر چای دم می‌کنی؟</strong>
+          <div dir="ltr">
+            <button type="button" aria-label="یک نفر کمتر" @click="cups--" :disabled="cups <= 1">−</button>
+            <output dir="rtl" x-text="fa(cups)+' نفر'">۲ نفر</output>
+            <button type="button" aria-label="یک نفر بیشتر" @click="cups++" :disabled="cups >= 10">+</button>
+          </div>
+        </div>
+        <div class="gb-amounts" aria-live="polite" aria-atomic="true">
+          <div>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 31C0 14 22 13 32 5Q37 36 7 31ZM4 36L26 14M14 26l1-6m3 2h6"/></svg>
+            <span>چای خشک<b><span x-text="fa(cups)">۲</span> قاشق چای‌خوری</b></span>
+          </div>
+          <div>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4C16 11 8 18 8 24a12 12 0 0 0 24 0C32 18 24 11 20 4ZM13 24q0 5 5 6"/></svg>
+            <span>آب تازه‌جوش<b><span x-text="fa(cups*150)">۳۰۰</span> میلی‌لیتر</b></span>
+          </div>
+        </div>
+        <ol>
+          <li>قوری را با کمی آب داغ گرم کن و آبش را خالی کن.</li>
+          <li>چای خشک را بریز و آب تازه‌جوش را به آن اضافه کن.</li>
+          <li>قوری را روی بخار ملایم کتری بگذار و زمان‌سنج را شروع کن.</li>
+        </ol>
+      </div>
+      <div class="gb-card">
+        <div class="gb-dial">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <defs>
+              <linearGradient id="gb-glaze" x2="1" y2=".6"><stop stop-color="var(--color-secondary)"/><stop offset=".5" stop-color="var(--color-primary)"/><stop offset="1" stop-color="var(--color-neutral)"/></linearGradient>
+            </defs>
+            <g fill="none" stroke="var(--color-base-300)">
+              <circle cx="130" cy="130" r="124" stroke-width="6"/>
+              <circle cx="130" cy="130" r="112" stroke-width="5" stroke-dasharray="1.73 10"/>
+              <circle cx="130" cy="130" r="124" stroke="var(--color-accent)" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 130 130)" :stroke-dashoffset="100*left/(minutes*60)"/>
+            </g>
+            <g :class="{'gb-hot':end}" stroke="var(--site-color-muted)" fill="none" stroke-linecap="round" stroke-width="2.4">
+              <path d="M117 66c-10-9 9-12 0-22"/><path d="M130 59c-9-9 10-12 0-23"/><path d="M143 66c-10-9 9-12 0-22"/>
+            </g>
+            <ellipse cx="130" cy="148" rx="58" ry="5" fill="var(--color-base-300)"/>
+            <path d="M165 98c44-37 50 24 1 35" stroke="var(--color-primary)" stroke-width="9" fill="none"/>
+            <g fill="url(#gb-glaze)">
+              <path d="M97 104Q80 106 72 85L52 82C69 95 60 128 98 131Z"/>
+              <path d="M102 90Q67 122 105 146H155Q193 122 158 90Z"/>
+              <path d="M96 89Q130 61 164 89Z"/><circle cx="130" cy="74" r="6"/>
+            </g>
+            <path d="M98 90H162M106 144H154M54 82L72 85" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M129 133Q126 111 145 104Q148 126 129 133M127 128Q112 125 113 111Q128 114 127 128" fill="var(--color-warning)"/>
+          </svg>
+          <span role="timer" dir="ltr" x-text="clock">۱۰:۰۰</span>
+        </div>
+        <p role="status" x-text="!left ? 'رنگ و طعم چای رو امتحان کن.' : end ? grade.name + ' در حال دم کشیدنه…' : left < minutes*60 ? 'زمان‌سنج متوقف شده' : (grade.name === 'قلم دو' ? 'قلم دو دیر‌دمه؛ حداقل ۱۵ دقیقه' : 'کدوم چای رو دم می‌کنی؟')">کدوم چای رو دم می‌کنی؟</p>
+        <div class="gb-times" role="group" aria-label="نوع چای و حداقل زمان دم‌آوری">
+          <template x-for="(item,i) in teas" :key="item.name">
+            <button type="button" :aria-pressed="selected === i" :disabled="!!end" @click="if (i !== selected) reset(i)">
+              <strong x-text="item.name"></strong>
+              <small x-text="'حداقل ' + fa(item.min) + ' دقیقه'"></small>
+            </button>
+          </template>
+        </div>
+        <div class="gb-actions">
+          <button type="button" @click="toggle()" x-text="end ? 'مکث' : !left ? 'یک دقیقه بیشتر' : left < minutes*60 ? 'ادامه' : 'شروع زمان‌سنج'">شروع زمان‌سنج</button>
+          <button type="button" @click="reset()" aria-label="بازنشانی زمان‌سنج" title="بازنشانی زمان‌سنج"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
