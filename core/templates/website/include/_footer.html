@@ -1,0 +1,69 @@
+{% load static %}
+{% url 'website:index' as home %}
+<footer id="gilka-footer" dir="rtl" aria-label="پاورقی گیلکا">
+  <div class="gft-view" aria-hidden="true">
+    <svg viewBox="0 0 1440 214" preserveAspectRatio="none" fill="currentColor">
+      <defs>
+        <path id="gft-tree" d="M-1 0v-13C-16-7-7-53 0-69c9 22 15 60 2 56V0Z"/>
+        <path id="gft-bird" d="M0 0q10-1 15 8Q18-2 30-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </defs>
+      <g transform="translate(470 104)" fill="var(--color-accent)">
+        <circle r="66" fill="none" stroke="var(--color-accent)" stroke-width="3" stroke-dasharray="2 8"/>
+        <circle r="54"/>
+      </g>
+      <use href="#gft-bird" x="566" y="48"/><use href="#gft-bird" transform="translate(609 30) scale(.7)"/><use href="#gft-bird" transform="translate(620 64) scale(.52)"/>
+      <path fill="var(--color-secondary)" opacity=".38" d="M0 80Q142 1 295 73T555 94Q708 12 859 76T1142 61Q1280-18 1440 51V214H0Z"/>
+      <path opacity=".22" d="M0 46C191 31 257 152 460 109S690 72 809 109 1079 35 1244 75L1440 113V214H0Z"/>
+      <path fill="var(--color-secondary)" d="M0 122Q198 53 372 122T704 120Q820 65 1012 125T1440 54V214H0Z"/>
+      <path opacity=".6" d="M0 84Q224 98 393 158T823 144Q1045 60 1246 105L1440 73V214H0Z"/>
+      <g transform="translate(1004 122)">
+        <use href="#gft-tree" x="-25"/><use href="#gft-tree" transform="translate(-44 6) scale(.7)"/>
+        <path d="M0 0v-37l24-17 24 17h48V0" fill="var(--color-primary-content)"/>
+        <path d="M48-37h48V0H48" fill="var(--color-secondary)"/>
+        <path d="M-9-34 23-59h53l29 25H48L23-52 0-34ZM17 0v-25h13V0M72-56v-14h8v20"/>
+        <path fill="var(--color-accent)" d="M57-26h10v13H57zm20 0h10v13H77z"/>
+        <use href="#gft-tree" transform="translate(122) scale(1.35)"/><use href="#gft-tree" x="146"/>
+      </g>
+      <path d="M0 98Q174 76 410 159T899 144Q1148 56 1440 151V215H0Z"/>
+      <g fill="none" stroke="var(--color-secondary)" stroke-width="3" opacity=".34">
+        <path d="M0 109Q182 85 439 187M0 127Q130 99 380 184M0 150Q125 116 294 178M0 177Q93 144 187 172"/>
+        <path d="M855 176Q1085 72 1440 161M950 177Q1154 94 1440 176M1040 180Q1182 119 1440 196M1140 180Q1240 151 1375 194"/>
+      </g>
+      <path d="M0 165C306 132 498 211 757 176S1126 173 1440 179V215H0Z"/>
+    </svg>
+  </div>
+  <div class="site-container">
+    <div class="gft-grid">
+      <div class="gft-about">
+        <a class="gft-brand" href="{{ home }}"><img src="{% static 'images/logo2.png' %}" alt="" width="56" height="56">گیلکا</a>
+        <p>چای طبیعی و بدون افزودنی، مستقیم از کشاورزها و کارخانه‌های چای لنگرود.</p>
+        <a class="gft-story" href="{{ home }}#gilka-origin">داستان گیلکا <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a>
+      </div>
+      <nav aria-label="چای گیلکا">
+        <h2>چای گیلکا</h2>
+        <a href="{{ home }}#gilka-teas">خرید چای</a>
+        <a href="{{ home }}#gilka-brew">راهنمای دم‌آوری</a>
+        <a href="{{ home }}#gilka-magazine">مجله گیلکا</a>
+      </nav>
+      <nav aria-label="راهنمای خرید">
+        <h2>راهنمای خرید</h2>
+        <a href="{{ home }}#gilka-match">چای مناسب من</a>
+        <a href="{{ home }}#gilka-faq">پرسش‌های متداول</a>
+        {% if cart_url %}<a href="{{ cart_url }}">سبد خرید</a>{% endif %}
+        {% if user.is_authenticated %}
+          {% if orders_url %}<a href="{{ orders_url }}">سفارش‌های من</a>{% endif %}
+        {% elif login_url %}<a href="{{ login_url }}">ورود یا ثبت‌نام</a>{% endif %}
+        {% if contact_url %}<a href="{{ contact_url }}">تماس با ما</a>{% endif %}
+      </nav>
+      <div class="gft-invite">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 26h39v9a19.5 19.5 0 0 1-39 0zM47 29h4c14 0 9 16-6 16M5 55h50M19 20c4-7-6-7 0-14m10 14c5-8-6-9 0-17m10 17c4-7-6-7 0-14"/><path d="M9 34q9-4 19 0t18 0"/></svg>
+        <h2>وقت یه استکان چایه؟</h2>
+        <a href="{{ home }}#gilka-brew">تنظیم تایمر دم‌آوری <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></a>
+      </div>
+    </div>
+    <div class="gft-end">
+      <small>© همهٔ حقوق برای گیلکا محفوظ است.</small>
+      <a href="#top">بازگشت به بالا <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</footer>

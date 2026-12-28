@@ -22,6 +22,11 @@
         {% block content %}
         {% endblock content %}
 
+        
+        {% block footer %}
+            {% include 'website/include/_footer.html' %}
+        {% endblock footer %}
+            
 
         {% block extra_js %} 
         <script defer src="{% static 'js/htmx.min.js' %}"></script>
