@@ -1,0 +1,43 @@
+{% load static %}
+{% url 'website:index' as home %}
+<footer id="gilka-footer" dir="rtl" class="bg-primary text-primary-content font-body" aria-label="پاورقی گیلکا">
+  <div class="gft-view overflow-hidden bg-base-200 text-primary" dir="ltr" aria-hidden="true">
+    {% include 'website/include/illustrations/_footer_landscape.html' %}
+  </div>
+  <div class="site-container">
+    <div class="grid grid-cols-2 gap-x-3 gap-y-6 pt-6 pb-10 sm:gap-8 lg:grid-cols-[1.45fr_1fr_1fr_1.25fr] lg:pb-12">
+      <div class="col-span-2 text-center sm:col-span-1 sm:text-start">
+        <a href="{{ home }}" class="inline-flex items-center gap-3 font-heading text-3xl font-black">
+          <img class="size-14 rounded-full bg-base-100 object-contain p-1" src="{% static 'images/logo2.png' %}" alt="" width="56" height="56">گیلکا
+        </a>
+        <p class="mx-auto mt-3 max-w-xs text-sm leading-8 text-primary-content/85 sm:mx-0">چای طبیعی و بدون افزودنی، مستقیم از کشاورزها و کارخانه‌های چای لنگرود.</p>
+        <a class="inline-flex min-h-11 items-center gap-2 font-bold text-accent hover:underline" href="{{ home }}#gilka-origin">داستان گیلکا <span aria-hidden="true">←</span></a>
+      </div>
+      <nav aria-label="چای گیلکا">
+        <h2>چای گیلکا</h2>
+        <a href="{{ home }}#gilka-teas">خرید چای</a>
+        <a href="{{ home }}#gilka-brew">راهنمای دم‌آوری</a>
+        <a href="{{ home }}#gilka-magazine">مجله گیلکا</a>
+      </nav>
+      <nav aria-label="راهنمای خرید">
+        <h2>راهنمای خرید</h2>
+        <a href="{{ home }}#gilka-match">چای مناسب من</a>
+        <a href="{{ home }}#gilka-faq">پرسش‌های متداول</a>
+        {% if cart_url %}<a href="{{ cart_url }}">سبد خرید</a>{% endif %}
+        {% if user.is_authenticated %}
+          {% if orders_url %}<a href="{{ orders_url }}">سفارش‌های من</a>{% endif %}
+        {% elif login_url %}<a href="{{ login_url }}">ورود یا ثبت‌نام</a>{% endif %}
+        {% if contact_url %}<a href="{{ contact_url }}">تماس با ما</a>{% endif %}
+      </nav>
+      <div class="col-span-2 flex flex-col items-center justify-center gap-3 rounded-box border border-primary-content/20 bg-primary-content/5 px-2 py-5 text-center sm:col-span-1 sm:max-lg:col-start-2 sm:max-lg:row-start-1">
+        <span class="text-4xl text-accent" aria-hidden="true">☕︎</span>
+        <h2 class="font-heading text-lg font-bold text-primary-content">وقت یه استکان چایه؟</h2>
+        <a href="{{ home }}#gilka-brew" class="btn btn-accent min-h-11 rounded-full">تنظیم تایمر دم‌آوری <span aria-hidden="true">←</span></a>
+      </div>
+    </div>
+    <div class="flex flex-col-reverse items-center justify-between gap-3 border-t border-primary-content/20 py-5 text-sm sm:flex-row">
+      <small class="text-sm">© همهٔ حقوق برای گیلکا محفوظ است.</small>
+      <a class="flex min-h-11 items-center gap-3 hover:text-accent" href="#top">بازگشت به بالا <span class="grid size-10 place-items-center rounded-full border border-primary-content/20 text-xl text-accent" aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>

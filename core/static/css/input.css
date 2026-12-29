@@ -1,14 +1,14 @@
 /* 1. ایمپورت کردن موتور تیل‌ویند نسخه 4 */
 @import "tailwindcss";
-@import "./_hero.css";
-@import "./_grades.css";
-@import "./_origin.css";
-@import "./_match.css";
-@import "./_brew.css";
-@import "./_magazine.css";
-@import "./_navbar.css";
-@import "./_faq.css";
-@import "./_footer.css";
+@import "./components/_hero.css";
+@import "./components/_grades.css";
+@import "./components/_origin.css";
+@import "./components/_match.css";
+@import "./components/_brew.css";
+@import "./components/_magazine.css";
+@import "./components/_navbar.css";
+@import "./components/_faq.css";
+@import "./components/home-finish.css";
 
 /* 2. لود کردن پلاگین daisyUI مستقیماً در CSS */
 @plugin "daisyui" {

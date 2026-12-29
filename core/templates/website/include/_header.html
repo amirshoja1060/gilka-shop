@@ -52,7 +52,7 @@
       </button>
       <div class="gn-pop" id="gn-user" x-show="panel==='user'" x-transition.opacity.duration.150ms style="display:none">
         {% if request.user.is_authenticated %}
-          <p>سلام، {{ request.user.get_full_name|default:request.user.username }}</p>
+          <p>سلام، {{ request.user.user_profile.get_fullname }}</p>
           <a href="{{ profile_url|default:home }}">حساب کاربری</a>
           <a href="{{ orders_url|default:home }}">سفارش‌های من</a>
           {% if logout_url %}<form action="{{ logout_url }}" method="post">{% csrf_token %}<button type="submit">خروج از حساب</button></form>{% endif %}
