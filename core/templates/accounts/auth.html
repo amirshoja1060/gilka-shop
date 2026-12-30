@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{% if register %}ثبت‌نام{% else %}ورود{% endif %} | گیلکا{% endblock %}
+{% block content %}
+<main class="grid min-h-screen place-items-center bg-base-200 px-4 py-24">
+  <section class="card w-full max-w-md border border-base-300 bg-base-100 shadow-sm">
+    <div class="card-body gap-5 sm:p-9">
+      <a href="/" class="font-bold text-primary">گیلکا · چای لنگرود</a>
+      <h1 class="text-2xl font-bold">{% if register %}ساخت حساب کاربری{% else %}ورود به گیلکا{% endif %}</h1>
+      <form method="post" class="grid gap-4">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <div role="alert" class="empty:hidden text-error">{{ form.non_field_errors }}</div>
+        {% for field in form %}
+          <div class="grid gap-2 [&_input]:w-full [&_input]:rounded-xl [&_input]:border [&_input]:border-base-300 [&_input]:bg-base-100 [&_input]:p-3 [&_input]:text-base [&_input]:focus:outline-primary">
+            <label for="{{ field.id_for_label }}">{% if field.name == 'password2' %}تکرار رمز عبور{% elif field.name == 'password1' or field.name == 'password' %}رمز عبور{% else %}شماره موبایل{% endif %}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="text-xs leading-6 text-base-content/70" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+            {% if field.errors %}<div role="alert" class="text-error">{{ field.errors }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        <button class="btn btn-primary rounded-full">{% if register %}ساخت حساب{% else %}ورود{% endif %}</button>
+      </form>
+      {% if register %}<a class="link link-primary text-center" href="{% url 'accounts:login' %}">قبلاً ثبت‌نام کردی؟ وارد شو</a>
+      {% else %}<a class="link link-primary text-center" href="{% url 'accounts:register' %}">حساب نداری؟ ثبت‌نام کن</a>{% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

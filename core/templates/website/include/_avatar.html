@@ -1,0 +1,6 @@
+<span class="gn-avatar" aria-hidden="true">
+  {% if profile.first_name %}{{ profile.first_name|first }}{% else %}<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>{% endif %}
+  {% if profile.image %}
+    <img alt="" width="44" height="44" src="{{ profile.image.url }}" @error="$el.hidden=true" x-init="if ($el.complete && !$el.naturalWidth) $el.hidden=true">
+  {% endif %}
+</span>

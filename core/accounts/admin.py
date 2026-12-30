@@ -1,83 +1,29 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from .models import Profile
-from django.contrib.auth import get_user_model
-
-User = get_user_model()
+from .forms import AdminChangeForm, RegistrationForm
+from .models import User, Profile
 
 
+@admin.register(User)
 class CustomUserAdmin(UserAdmin):
-    """
-    Custom admin panel for user management with add and change forms plus password
-    """
-
-    model = User
-    list_display = ("id","email", "is_superuser", "is_active", "is_verified")
-    list_filter = ("email", "is_superuser", "is_active", "is_verified")
-    searching_fields = ("email",)
-    ordering = ("email",)
+    add_form = RegistrationForm
+    form = AdminChangeForm
+    list_display = ('id', 'phone_number', 'email', 'is_active', 'is_staff', 'is_verified')
+    list_filter = ('is_active', 'is_staff', 'is_superuser', 'is_verified')
+    search_fields = ('phone_number', 'email', 'user_profile__last_name')
+    ordering = ('-created_date',)
+    readonly_fields = ('last_login', 'created_date', 'updated_date', 'is_verified')
     fieldsets = (
-        (
-            "Authentication",
-            {
-                "fields": ("email", "password"),
-            },
-        ),
-        (
-            "permissions",
-            {
-                "fields": (
-                    "is_staff",
-                    "is_active",
-                    "is_superuser",
-                    "is_verified",
-                ),
-            },
-        ),
-        (
-            "group permissions",
-            {
-                "fields": ("groups", "user_permissions","type"),
-            },
-        ),
-        (
-            "important date",
-            {
-                "fields": ("last_login",),
-            },
-        ),
+        (None, {'fields': ('phone_number', 'email', 'password', 'is_verified')}),
+        ('دسترسی', {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
+        ('تاریخ‌ها', {'fields': ('last_login', 'created_date', 'updated_date')}),
     )
-    add_fieldsets = (
-        (
-            None,
-            {
-                "classes": ("wide",),
-                "fields": (
-                    "email",
-                    "password1",
-                    "password2",
-                    "is_staff",
-                    "is_active",
-                    "is_superuser",
-                    "is_verified",
-                    "type"
-                ),
-            },
-        ),
-    )
+    add_fieldsets = ((None, {'fields': ('phone_number', 'password1', 'password2')}),)
 
+
+@admin.register(Profile)
 class CustomProfileAdmin(admin.ModelAdmin):
-    list_display = ("id","user", "first_name","last_name","phone_number")
-    searching_fields = ("user","first_name","last_name","phone_number")
-
-
-admin.site.register(Profile,CustomProfileAdmin)
-admin.site.register(User, CustomUserAdmin)
-
-from django.contrib.sessions.models import Session
-class SessionAdmin(admin.ModelAdmin):
-    def _session_data(self, obj):
-        return obj.get_decoded()
-    list_display = ['session_key', '_session_data', 'expire_date']
-    readonly_fields = ['_session_data']
-admin.site.register(Session, SessionAdmin)
+    list_display = ('id', 'user', 'first_name', 'last_name')
+    search_fields = ('user__phone_number', 'first_name', 'last_name')
+    list_select_related = ('user',)
+    autocomplete_fields = ('user',)
