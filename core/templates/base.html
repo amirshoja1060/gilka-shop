@@ -15,9 +15,9 @@
 
     </head>
     <body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}' class="bg-base-100 text-base-content min-h-screen">
-        {% block header %}
-            {% include 'website/include/_header.html' %}
-        {% endblock header %}
+        {% block navbar %}
+            {% include 'website/include/_navbar.html' %}
+        {% endblock navbar %}
 
         {% block content %}
         {% endblock content %}

@@ -59,7 +59,8 @@
               <bdi dir="ltr">{{ request.user.phone_number }}</bdi>
             </div>
           </div>
-          {% if profile_url %}<a href="{{ profile_url }}">حساب کاربری</a>{% endif %}
+          <!-- in link badan mishe 'dashboard:home' -->
+          <a href="{% url 'website:index' %}">حساب کاربری</a> 
           {% if orders_url %}<a href="{{ orders_url }}">سفارش‌های من</a>{% endif %}
           <form action="{% url 'accounts:logout' %}" method="post" hx-boost="false">
             {% csrf_token %}
