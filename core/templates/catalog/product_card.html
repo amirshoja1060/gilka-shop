@@ -1,0 +1,28 @@
+{% load gilka_numbers %}
+<div class="gc-card tea-card">
+  <a class="tea-photo" href="{% url 'shop:detail' entry.pk %}" aria-label="{{ entry.live.title }}">
+    {% include 'catalog/_art.html' %}
+    <span>{{ entry.live.category }}</span>
+  </a>
+  <div class="gc-info">
+    <small>{{ entry.live.grade }} · {{ entry.live.origin }}</small>
+    <h2><a href="{% url 'shop:detail' entry.pk %}">{{ entry.live.title }}</a></h2>
+    <p>{{ entry.live.flavor|default:entry.live.body|truncatechars:92 }}</p>
+    <div class="gc-between">
+      {% if entry.start_price %}<span>از <b>{{ entry.start_price|fa_number }}</b> تومان</span>
+      {% else %}<span class="gs-pill">ناموجود</span>{% endif %}
+      <a class="gc-link" href="{% url 'shop:detail' entry.pk %}">جزئیات ←</a>
+    </div>
+    {% if entry.available_packs %}
+      <form method="post" action="{% url 'orders:update' entry.available_packs.0.pk %}" class="tea-buy">
+        {% csrf_token %}
+        <select aria-label="بستهٔ {{ entry.live.title }}" name="pack">
+          {% for pack in entry.available_packs %}
+            <option value="{{ pack.pk }}">{{ pack.label }} · {{ pack.price|fa_number }} تومان</option>
+          {% endfor %}
+        </select>
+        <button name="action" value="add">افزودن به سبد خرید</button>
+      </form>
+    {% endif %}
+  </div>
+</div>

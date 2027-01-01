@@ -1,0 +1,40 @@
+{% extends 'website/shell.html' %}
+{% load gilka_numbers %}
+{% block heading %}سبد خرید{% endblock %}
+{% block page %}
+<header class="gs-hero"><small>گام ۱ از ۲</small><h1>سبد خرید شما</h1></header>
+{% for pk,variant in basket.unavailable %}
+<article>
+  <strong>{% if variant %}{{ variant.product.live.title }} · {{ variant.label }}{% else %}بسته خارج از فروش{% endif %}</strong>
+  <p>این بسته با تعداد انتخاب‌شده موجود نیست. برای ادامه آن را حذف کنید یا تعداد را کم کنید.</p>
+  <form class="gs-row gc-quantity" method="post" action="{% url 'orders:update' pk %}">{% csrf_token %}
+    {% if variant.stock %}<input type="number" name="quantity" aria-label="تعداد جدید" min="1" max="{% if variant.stock < 99 %}{{ variant.stock }}{% else %}99{% endif %}" value="1" inputmode="numeric" required>
+    <button name="action" value="set">تغییر تعداد</button>{% endif %}
+    <button formnovalidate name="action" value="remove" class="gs-danger">حذف</button>
+  </form>
+</article>
+{% endfor %}
+{% for row in basket.lines %}
+<article>
+  <div class="gc-between">
+    <h2><a href="{% url 'shop:detail' row.variant.product_id %}">{{ row.title }}</a></h2>
+    <strong>{{ row.amount|fa_number }} تومان</strong>
+  </div>
+  <p>{{ row.label }} · هر بسته {{ row.unit_price|fa_number }} تومان</p>
+  <form class="gs-row gc-quantity" method="post" action="{% url 'orders:update' row.variant_id %}">
+    {% csrf_token %}
+    <input type="number" aria-label="تعداد {{ row.label }}" name="quantity" value="{{ row.quantity }}" min="1" max="{% if row.variant.stock < 99 %}{{ row.variant.stock }}{% else %}99{% endif %}" inputmode="numeric" required>
+    <button name="action" value="set">تغییر تعداد</button>
+    <button formnovalidate class="gs-danger" name="action" value="remove">حذف</button>
+  </form>
+</article>
+{% empty %}{% if not basket.unavailable %}<div class="gc-empty">سبد خریدتان خالی است.</div>{% endif %}{% endfor %}
+{% if basket.ready %}
+<div class="gc-total gc-between"><strong>جمع کالاها</strong><b>{{ basket.subtotal|fa_number }} تومان</b></div>
+<p>هزینه ارسال در این مبلغ نیست. در مرحله بعد فقط درخواست سفارش ثبت می‌شود.</p>
+{% elif basket.lines and not basket.unavailable %}<p class="gs-danger">مبلغ از سقف مجاز بیشتر است؛ تعداد را کاهش دهید.</p>{% endif %}
+<div class="gs-row">
+  {% if basket.ready %}<a class="gc-primary" href="{% url 'orders:checkout' %}">{% if request.user.is_authenticated %}ادامه و ثبت نشانی{% else %}ادامه به‌عنوان مهمان{% endif %} ←</a>{% endif %}
+  <a href="{% url 'shop:list' %}">بازگشت به فروشگاه</a>
+</div>
+{% endblock %}

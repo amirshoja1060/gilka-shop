@@ -1,0 +1,21 @@
+{% extends 'website/shell.html' %}
+{% block heading %}{% if kind == 'shop' %}فروشگاه{% else %}مجله{% endif %}{% endblock %}
+{% block page %}
+{% if kind == 'shop' %}
+  {% include 'catalog/store.html' %}
+{% else %}
+<header class="gs-hero gc-cover">
+  <small>گیلکا  /  {% if kind == 'shop' %}محصولات{% else %}خواندنی‌ها{% endif %}</small>
+  <h1>{% if kind == 'shop' %}فروشگاه چای و محصولات گیلان{% else %}مجله گیلکا{% endif %}</h1>
+  <a href="{% if kind == 'shop' %}{% url 'blog:list' %}{% else %}{% url 'shop:list' %}{% endif %}">{% if kind == 'shop' %}خواندن مجله{% else %}دیدن فروشگاه{% endif %} <span aria-hidden="true">←</span></a>
+</header>
+<form class="gc-search" method="get" role="search" action="{{ request.path }}"
+      hx-get="{{ request.path }}" hx-trigger="submit, input delay:350ms from:#catalog-query{% if kind == 'shop' %}, change from:#available{% endif %}"
+      hx-sync="this:replace" hx-replace-url="true" hx-target="#catalog-results" hx-indicator="#catalog-results">
+  <input id="catalog-query" name="q" type="search" maxlength="100" value="{{ q }}" aria-label="جستجو در عنوان" placeholder="{% if kind == 'shop' %}نام محصول…{% else %}عنوان مقاله…{% endif %}">
+  <button>جستجو</button>
+  {% if kind == 'shop' %}<label><input id="available" name="available" value="1" type="checkbox" {% if available %}checked{% endif %}> فقط کالاهای موجود</label>{% endif %}
+</form>
+<div id="catalog-results" aria-live="polite">{% include 'catalog/_cards.html' %}</div>
+{% endif %}
+{% endblock %}

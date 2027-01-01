@@ -1,0 +1,18 @@
+{% extends 'website/shell.html' %}
+{% block heading %}ثبت درخواست سفارش{% endblock %}
+{% block page %}
+<header class="gs-hero"><small>گام ۲ از ۲</small><h1>ثبت درخواست سفارش</h1>
+{% if not request.user.is_authenticated %}<p>خرید مهمان · حساب کاربری ساخته نمی‌شود.</p>{% endif %}</header>
+<article>
+  <div class="gc-between"><h2>خلاصه سبد</h2><a class="gc-link" href="{% url 'orders:cart' %}">ویرایش سبد</a></div>
+  {% include 'orders/_lines.html' with rows=basket.lines total=basket.subtotal %}
+  <p>هزینه ارسال هنوز محاسبه نشده است. ثبت درخواست به معنی رزرو موجودی یا پرداخت نیست.</p>
+</article>
+<article>
+  <h2>گیرنده و نشانی تحویل</h2>
+  <form method="post" class="gc-address">
+    {% csrf_token %}{{ form.as_div }}
+    <div class="gs-row"><button>ثبت درخواست بدون پرداخت</button></div>
+  </form>
+</article>
+{% endblock %}

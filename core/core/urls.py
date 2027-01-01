@@ -20,8 +20,11 @@ from django.urls import path, include
 from django.conf.urls.static import static
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
     path('', include('website.urls')),
+    path('admin/', admin.site.urls),
+    path('shop/', include('shop.urls')),
+    
+    path('dashboard/', include('dashboard.routes')),
     path('accounts/', include('accounts.urls')),
 ]
 

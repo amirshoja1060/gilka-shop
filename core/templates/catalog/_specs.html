@@ -1,0 +1,9 @@
+<div class="gs-row">
+  <span class="gs-pill">{{ product.category }}</span>
+  <strong>{{ product.grade }}</strong>
+  <span>{{ product.origin }}</span>
+</div>
+{% if product.harvest %}<p>برداشت: {{ product.harvest }}</p>{% endif %}
+{% if product.flavor %}<p>عطر و طعم: {{ product.flavor }}</p>{% endif %}
+{% if product.brewing %}<p>دم‌آوری: {{ product.brewing }}</p>{% endif %}
+{% if product.features %}<p>{{ product.features|linebreaksbr }}</p>{% endif %}

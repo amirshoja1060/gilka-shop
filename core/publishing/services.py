@@ -9,9 +9,13 @@ class Conflict(Exception):
     """The requested transition is no longer possible."""
 
 
-def check_access(actor, model, action):
+def can_access(actor, model, action):
     opts = model._meta
-    if not actor.is_active or not actor.has_perm(f'{opts.app_label}.{action}_{opts.model_name}'):
+    return actor.is_active and actor.has_perm(f'{opts.app_label}.{action}_{opts.model_name}')
+
+
+def check_access(actor, model, action):
+    if not can_access(actor, model, action) and not (action == 'submit' and can_access(actor, model, 'review')):
         raise PermissionDenied
 
 
@@ -56,11 +60,13 @@ def write(actor, model, action, *, data=None, pk=None, expected=None):
     state = State.DRAFT if action == 'draft' else State.WAIT
     version = revision(entry=entry, state=state, removal=action == 'remove',
                        submitted=timezone.now() if state == State.WAIT else None,
-                       **{name: data[name] for name in revision.content_fields})
+                       **{name: data[name] for name in revision.content_fields if name in data})
     version.full_clean(exclude=['reviewer', 'decided', 'submitted'])
     version.save()
     entry.latest = version
     entry.save(update_fields=['latest'])
+    if action == 'submit' and can_access(actor, model, 'review'):
+        _finish(entry, actor, 'approve', '')
     return entry
 
 
@@ -75,6 +81,11 @@ def decide(actor, model, pk, version, decision, note=''):
     if (current.state != State.WAIT or decision not in ('approve', 'reject')
             or (decision == 'reject' and not note) or len(note) > 500):
         raise Conflict
+    _finish(entry, actor, decision, note)
+
+
+def _finish(entry, actor, decision, note):
+    current = entry.latest
     current.state = State.YES if decision == 'approve' else State.NO
     current.reviewer, current.decided, current.note = actor, timezone.now(), note
     current.save(update_fields=['state', 'reviewer', 'decided', 'note', 'updated'])
@@ -82,3 +93,5 @@ def decide(actor, model, pk, version, decision, note=''):
         entry.archived = current.removal
         entry.live = None if current.removal else current
         entry.save(update_fields=['live', 'archived'])
+        if not current.removal and hasattr(current, 'publish_pack'):
+            current.publish_pack()

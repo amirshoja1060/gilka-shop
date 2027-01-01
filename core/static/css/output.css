@@ -832,6 +832,20 @@
     border-end-end-radius: var(--join-es, var(--radius-field));
   }
   @layer daisyui.l1.l2.l3 {
+    .navbar {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      padding: 0.5rem;
+      min-height: 4rem;
+    }
+  }
+  @layer daisyui.l1.l2 {
+    :where(.navbar) {
+      position: relative;
+    }
+  }
+  @layer daisyui.l1.l2.l3 {
     .card {
       position: relative;
       display: flex;
@@ -893,6 +907,47 @@
   }
   .mx-auto {
     margin-inline: auto;
+  }
+  @layer daisyui.l1.l2.l3 {
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: calc(0.25rem * 1.5);
+      white-space: nowrap;
+      color: currentcolor;
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .label {
+        color: color-mix(in oklab, currentcolor 60%, transparent);
+      }
+    }
+    .label:has(input) {
+      cursor: pointer;
+    }
+    .label:is(.input > *, .select > *) {
+      display: flex;
+      height: calc(100% - 0.5rem);
+      align-items: center;
+      padding-inline: calc(0.25rem * 3);
+      white-space: nowrap;
+      font-size: inherit;
+      &:first-child {
+        margin-inline-start: calc(0.25rem * -3);
+        margin-inline-end: calc(0.25rem * 3);
+        border-inline-end: var(--border) solid currentColor;
+        @supports (color: color-mix(in lab, red, red)) {
+          border-inline-end: var(--border) solid color-mix(in oklab, currentColor 10%, #0000);
+        }
+      }
+      &:last-child {
+        margin-inline-start: calc(0.25rem * 3);
+        margin-inline-end: calc(0.25rem * -3);
+        border-inline-start: var(--border) solid currentColor;
+        @supports (color: color-mix(in lab, red, red)) {
+          border-inline-start: var(--border) solid color-mix(in oklab, currentColor 10%, #0000);
+        }
+      }
+    }
   }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
@@ -1287,6 +1342,11 @@
   }
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
   @layer daisyui.l1.l2 {
     .btn-accent {
@@ -3432,6 +3492,179 @@ body:has(#gilka-nav) section:is(#gilka-teas, #gilka-origin, #gilka-match, #gilka
   outline-width: 2px;
   outline-offset: 4px;
   outline-color: var(--color-accent);
+}
+.gs {
+  --pine: var(--color-primary,#1b4332);
+  --mist: var(--color-base-200,#f4f8f4);
+  --line: var(--color-base-300,#e1ebe3);
+  display: grid;
+  grid-template-columns: 15rem minmax(0,1fr);
+  align-items: start;
+  gap: 24px;
+  width: min(1120px,92%);
+  margin: clamp(24px,5vw,72px) auto;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+.gs.gs-public {
+  display: block;
+  max-width: 780px;
+}
+.gs aside,.gs article,.gs-hero {
+  border-radius: 24px;
+  padding: clamp(16px,3vw,30px);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 36px #163a2908;
+}
+.gs article {
+  margin-block: 16px;
+}
+.gs aside {
+  background: var(--mist);
+  min-width: 0;
+}
+.gs aside nav {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+.gs aside a {
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: .92rem;
+}
+.gs aside a:hover,.gs aside a:first-child {
+  background: var(--color-base-100,#fff);
+  color: var(--pine);
+}
+.gs h1,.gs h2,.gs-name {
+  font-size: clamp(1.1rem,2vw,1.5rem);
+  font-weight: 800;
+}
+.gs h2,.gs-name {
+  font-size: 1.12rem;
+}
+.gs-hero {
+  color: var(--color-primary-content,#fff);
+  background: radial-gradient(ellipse 54% 125% at 14% 165%,#a4d2a7aa 64%,transparent 65%),radial-gradient(ellipse 53% 120% at 0 125%,#74c69d59 63%,transparent 64%),linear-gradient(115deg,#386d55,var(--pine) 70%);
+}
+.gs-hero small {
+  color: #d4edcf;
+}
+.gs .gs-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-block: 14px;
+}
+.gs .gs-row>* {
+  max-width: 100%;
+  min-width: 0;
+}
+.gs input:not([type=hidden]),.gs textarea,.gs select {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  background: var(--mist);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 13px;
+  font: inherit;
+  color: inherit;
+}
+.gs select {
+  width: auto;
+  flex: 1 1 145px;
+}
+.gs label {
+  display: block;
+  margin-top: 14px;
+  font-size: .93rem;
+}
+.gs button,.gs .gs-row a {
+  cursor: pointer;
+  border-radius: 13px;
+  padding: 9px 18px;
+  font-size: .93rem;
+  background: var(--pine);
+  color: var(--color-primary-content,#fff);
+  font-weight: 700;
+  transition: filter .18s;
+}
+.gs .gs-row a {
+  background: var(--mist);
+  color: var(--pine);
+}
+.gs button:hover,.gs .gs-row a:hover {
+  filter: brightness(.9);
+}
+.gs :focus-visible {
+  outline: 3px solid #70b694;
+  outline-offset: 3px;
+}
+.gs summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--pine);
+  padding-block: 6px;
+}
+.gs .gs-danger,.gs .errorlist,.gs [data-state=rejected] {
+  color: #902e29;
+  background: #fff0ee;
+}
+.gs-pill {
+  padding: 2px 12px;
+  border-radius: 100px;
+  background: #fff2d8;
+  color: #7b5010;
+  font-size: .84rem;
+}
+.gs [data-state=approved] {
+  background: #def5e6;
+  color: #205138;
+}
+.gs-metrics {
+  display: flex;
+  gap: 12px;
+}
+.gs-metrics span {
+  flex: 1;
+  padding: 12px 16px;
+  background: var(--mist);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: .9rem;
+}
+.gs-metrics b {
+  font-size: 1.3rem;
+}
+@media (max-width:780px) {
+  .gs {
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
+  }
+  .gs aside nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .gs aside a {
+    font-size: .82rem;
+    padding: 6px;
+  }
+  .gs .gs-row {
+    gap: 7px;
+  }
+  .gs-metrics span {
+    padding: 10px;
+  }
+  .gs .gs-row a,.gs button {
+    padding: 9px 12px;
+  }
 }
 @font-face {
   font-family: "Sahel";

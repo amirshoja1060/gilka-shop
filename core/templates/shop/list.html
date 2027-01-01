@@ -1,0 +1,52 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}فروشگاه چای | گیلکا{% endblock %}
+{% block extra_js_no_compress %}<script defer src="{% static 'shop/store.js' %}"></script>{% endblock %}
+{% block store %}
+<h1>چای‌های گیلکا</h1>
+<div id="tea-store" hx-target="#tea-store" hx-select="#tea-store" hx-swap="outerHTML show:top" hx-push-url="true" hx-sync="#tea-store:replace">
+  <form id="tea-search" action="{{ request.path }}" method="get" hx-get="{{ request.path }}" role="search">
+    <div class="orchard-row tools">
+      <label class="lookup">
+        <input name="q" type="search" maxlength="100" value="{{ q }}" placeholder="جستجو در چای‌ها…" aria-label="جستجوی چای">
+        <button>جستجو</button>
+      </label>
+      <button type="button" id="open-filters" aria-haspopup="dialog" hidden>فیلترها{% if available or minimum or maximum or grade or category %} •{% endif %}</button>
+      <select name="sort" aria-label="مرتب‌سازی">
+        <option value="">تازه‌ترین</option>
+        <option value="low" {% if sort == 'low' %}selected{% endif %}>ارزان‌ترین</option>
+        <option value="high" {% if sort == 'high' %}selected{% endif %}>گران‌ترین</option>
+      </select>
+    </div>
+    <aside class="tea-side">
+      <dialog open aria-labelledby="filter-title">
+        <div class="orchard-row">
+          <h2 id="filter-title">فیلترها</h2>
+          <button type="button" id="close-filters" aria-label="بستن فیلترها">×</button>
+        </div>
+        {% if category_options %}
+        <label>دسته‌بندی<select name="category">
+          <option value="">همه دسته‌ها</option>
+          {% for item in category_options %}<option {% if category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+        </select></label>
+        {% endif %}
+        {% if grade_options %}
+        <label>درجه چای<select name="grade">
+          <option value="">همه درجه‌ها</option>
+          {% for item in grade_options %}<option {% if grade == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+        </select></label>
+        {% endif %}
+        <fieldset><legend>محدوده قیمت (تومان)</legend>
+          <div class="orchard-row">
+            <input name="minimum" type="number" inputmode="numeric" min="0" value="{{ minimum }}" placeholder="از" aria-label="حداقل قیمت">
+            <input name="maximum" type="number" inputmode="numeric" min="0" value="{{ maximum }}" placeholder="تا" aria-label="حداکثر قیمت">
+          </div>
+        </fieldset>
+        <label><input type="checkbox" name="available" value="1" {% if available %}checked{% endif %}> فقط محصولات موجود</label>
+        <button class="leaf">اعمال فیلترها</button>
+      </dialog>
+    </aside>
+  </form>
+  {% include 'shop/results.html' %}
+</div>
+{% endblock %}

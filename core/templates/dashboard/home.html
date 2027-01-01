@@ -1,0 +1,12 @@
+{% extends 'dashboard/base.html' %}
+{% block page %}
+<div class="gs-hero"><small>خانه من در گیلکا</small>
+  <h1>{{ request.user.user_profile.first_name|default:'دوست گیلکا' }}، خوش آمدی</h1>
+  <p>اینجا می‌توانی سفارش‌ها و مشخصات حسابت را بررسی کنی.</p>
+</div>
+<div class="gs-metrics"><span>کل سفارش‌ها <b>{{ total }}</b></span><span>در انتظار تأیید <b>{{ pending }}</b></span></div>
+<h2>سفارش‌های اخیر</h2>
+{% for order in recent %}<article>{{ order.created|date:'Y/m/d' }} · {{ order.get_status_display }} · {{ order.subtotal|floatformat:'0g' }} تومان</article>
+{% empty %}<article>هنوز با این حساب سفارشی ثبت نکرده‌ای.</article>{% endfor %}
+<div class="gs-row"><a href="{% url 'shop:list' %}">دیدن فروشگاه</a><a href="{% url 'orders:track' %}">پیگیری سفارش مهمان</a></div>
+{% endblock %}

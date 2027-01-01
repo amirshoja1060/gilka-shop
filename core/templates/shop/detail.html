@@ -1,0 +1,47 @@
+{% extends 'shop/base.html' %}
+{% load gilka_numbers %}
+{% block title %}{{ content.seo_title|default:content.title }} | گیلکا{% endblock %}
+{% block extra_css %}
+{{ block.super }}
+<meta name="description" content="{{ content.seo_description|default:content.body|truncatechars:160 }}">
+<link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endblock %}
+{% block store %}
+<div class="tea-detail">
+  <header>
+    {% if content.image %}
+      <figure class="tea-figure"><img src="{{ content.image.url }}" alt="{{ content.image_alt|default:content.title }}" loading="lazy" decoding="async"></figure>
+    {% endif %}
+    <small>{{ content.category }}{% if content.grade %} · {{ content.grade }}{% endif %}</small>
+    <h1>{{ content.title }}</h1>
+    {% if content.flavor %}<p>{{ content.flavor }}</p>{% endif %}
+    <dl>
+      {% if content.origin %}<dt>خاستگاه</dt><dd>{{ content.origin }}</dd>{% endif %}
+      {% if content.harvest %}<dt>برداشت</dt><dd>{{ content.harvest }}</dd>{% endif %}
+    </dl>
+  </header>
+  <article>
+    <h2>درباره این چای</h2>
+    {{ content.body|linebreaks }}
+    {% if content.features %}<h2>ویژگی‌ها</h2>{{ content.features|linebreaks }}{% endif %}
+    {% if content.brewing %}<h2>روش دم‌آوری</h2><p>{{ content.brewing }}</p>{% endif %}
+  </article>
+  <aside class="tea-buybox">
+    <div class="orchard-row"><h2>انتخاب بسته</h2><a href="{% url 'orders:cart' %}">سبد خرید ←</a></div>
+    {% for pack in packs %}
+    <section>
+      <div class="orchard-row"><strong>{{ pack.label }}</strong>
+        {% if pack.stock %}<span><b>{{ pack.price|fa_number }}</b> تومان</span>{% else %}ناموجود{% endif %}
+      </div>
+      {% if pack.stock %}
+      <form method="post" action="{% url 'orders:update' pack.pk %}" class="orchard-row">
+        {% csrf_token %}
+        <input name="quantity" type="number" aria-label="تعداد {{ pack.label }}" inputmode="numeric" required min="1" max="{% if pack.stock < 99 %}{{ pack.stock }}{% else %}99{% endif %}" value="1">
+        <button class="leaf" name="action" value="add">افزودن به سبد</button>
+      </form>
+      {% endif %}
+    </section>
+    {% empty %}<p>فعلاً بسته‌ای برای سفارش موجود نیست.</p>{% endfor %}
+  </aside>
+</div>
+{% endblock %}

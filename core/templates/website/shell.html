@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css_no_compress %}<link rel="stylesheet" href="{% static 'dashboard/store.css' %}">{% endblock %}
+{% block title %}{% block heading %}حساب کاربری{% endblock %} | گیلکا{% endblock %}
+{% block content %}
+<main dir="rtl" class="gs{% if not panel %} gs-public{% endif %}" hx-history="false">
+  {% block sidebar %}{% endblock %}
+  <div class="gs-main">
+    {% for message in messages %}<p class="gs-flash {% if message.tags == 'error' %}gs-danger{% endif %}" role="status">{{ message }}</p>{% endfor %}
+    {% block page %}{% endblock %}
+  </div>
+</main>
+{% endblock %}

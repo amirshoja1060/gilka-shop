@@ -1,0 +1,19 @@
+{% extends 'dashboard/base.html' %}
+{% block heading %}مدیریت موجودی{% endblock %}
+{% block page %}
+<div class="gs-hero"><h1>قیمت و موجودی</h1><p>برای هر محصول منتشرشده، بسته‌های قابل خرید را تعریف کنید.</p></div>
+{% for entry in page %}
+<article>
+  <h2>{{ entry.live.title }}</h2>
+  {% for pack in entry.variants.all %}
+  <div class="gs-row">
+    <span>{{ pack.label }} · {{ pack.price|floatformat:'0g' }} تومان · موجودی {{ pack.stock }}</span>
+    {% if not pack.active %}<small>غیرفعال</small>{% endif %}
+    <a href="{% url 'dashboard:pack' entry.pk pack.pk %}">ویرایش {{ pack.sku }}</a>
+  </div>
+  {% endfor %}
+  <div class="gs-row"><a href="{% url 'dashboard:add-pack' entry.pk %}">＋ بسته جدید</a></div>
+</article>
+{% empty %}<article>هنوز محصولی منتشر نشده است.</article>{% endfor %}
+{% include 'website/include/_pages.html' %}
+{% endblock %}

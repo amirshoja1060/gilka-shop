@@ -1,0 +1,46 @@
+{% extends 'website/shell.html' %}
+{% load gilka_numbers %}
+{% block heading %}{{ content.seo_title|default:content.title }}{% endblock %}
+{% block extra_css %}
+{% if kind == 'shop' %}
+  <meta name="description" content="{{ content.seo_description|default:content.body|truncatechars:160 }}">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+{% endif %}
+{% endblock %}
+{% block page %}
+{% if kind == 'shop' %}
+<div class="gc-between"><a class="gc-link" href="{% url 'shop:list' %}">→ همه محصولات</a><a href="{% url 'orders:cart' %}">سبد خرید ←</a></div>
+<div class="gc-detail">
+  <div>{% include 'catalog/_art.html' %}</div>
+  <section>
+    <h1>{{ content.title }}</h1>
+    {% include 'catalog/_specs.html' with product=content %}
+    <div class="gs-text">{{ content.body|linebreaksbr }}</div>
+    <h2>انتخاب بسته</h2>
+    {% for pack in packs %}
+      <div class="gc-pack">
+        <div class="gc-between"><strong>{{ pack.label }}</strong>
+          {% if pack.stock %}<span>{{ pack.price|fa_number }} تومان</span>{% else %}<span class="gs-pill">ناموجود</span>{% endif %}
+        </div>
+        {% if pack.stock %}
+        <form class="gs-row gc-quantity" method="post" action="{% url 'orders:update' pack.pk %}">
+          {% csrf_token %}
+          <input type="number" name="quantity" aria-label="تعداد {{ pack.label }}" inputmode="numeric" value="1" min="1" max="{% if pack.stock < 99 %}{{ pack.stock }}{% else %}99{% endif %}" required>
+          <button name="action" value="add">افزودن به سبد</button>
+        </form>
+        {% endif %}
+      </div>
+    {% empty %}<p>فعلاً بسته‌ای برای سفارش موجود نیست.</p>{% endfor %}
+  </section>
+</div>
+{% else %}
+<a class="gc-link" href="{% url 'blog:list' %}">→ همه مقاله‌ها</a>
+<article class="gc-post">
+  {% include 'catalog/_art.html' %}
+  <h1>{{ content.title }}</h1>
+  {% if content.summary %}<p class="gc-summary">{{ content.summary }}</p>{% endif %}
+  <div class="gs-text">{{ content.body|linebreaks }}</div>
+  <div class="gs-row"><a href="{% url 'shop:list' %}">دیدن فروشگاه</a></div>
+</article>
+{% endif %}
+{% endblock %}

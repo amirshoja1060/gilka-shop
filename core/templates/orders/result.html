@@ -1,0 +1,25 @@
+{% extends 'website/shell.html' %}
+{% block heading %}وضعیت درخواست سفارش{% endblock %}
+{% block page %}
+<header class="gs-hero"><small>{% if created %}درخواست شما ثبت شد{% else %}وضعیت سفارش مهمان{% endif %}</small>
+  <h1>{{ order.get_status_display }}</h1>
+</header>
+{% if order.guest and created %}
+<article x-data="{message:''}">
+  <h2>کد خصوصی پیگیری</h2>
+  <p>این کد فقط همین‌جا نمایش داده می‌شود. آن را ذخیره کنید و در اختیار دیگران نگذارید.</p>
+  <code dir="ltr" class="gc-code" x-ref="code">{{ order.reference }}</code>
+  <div class="gs-row"><button type="button" x-cloak @click="navigator.clipboard ? navigator.clipboard.writeText($refs.code.textContent).then(()=>message='کد کپی شد',()=>message='کد را دستی کپی کنید') : message='کد را دستی کپی کنید'">کپی کد</button>
+    <span role="status" x-text="message"></span></div>
+</article>
+{% endif %}
+<article>
+  <h2>اقلام سفارش</h2>
+  {% include 'orders/_lines.html' with rows=order.lines.all total=order.subtotal %}
+  <p>مبلغ بالا بدون هزینه ارسال است. هیچ پرداختی در این مرحله انجام نشده است.</p>
+</article>
+<div class="gs-row">
+  {% if order.guest %}<a href="{% url 'orders:track' %}">پیگیری سفارش مهمان</a>{% else %}<a href="{% url 'dashboard:orders' %}">سفارش‌های من</a>{% endif %}
+  <a href="{% url 'shop:list' %}">فروشگاه</a>
+</div>
+{% endblock %}

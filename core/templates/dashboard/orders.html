@@ -1,0 +1,28 @@
+{% extends 'dashboard/base.html' %}
+{% block heading %}سفارش‌ها{% endblock %}
+{% block page %}
+<div class="gs-hero"><h1>{% if managing %}مدیریت سفارش‌ها{% else %}سفارش‌های من{% endif %}</h1></div>
+{% if managing %}
+  <form method="get" class="gs-row"><select name="state" aria-label="وضعیت سفارش">
+    <option value="">همه وضعیت‌ها</option>
+    {% for value,label in states %}<option value="{{ value }}" {% if state == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select><button>نمایش</button></form>
+{% endif %}
+{% for order in page %}
+<article>
+  <h2>سفارش {{ order.pk }} <span class="gs-pill">{{ order.get_status_display }}</span></h2>
+  <small>{{ order.created|date:'Y/m/d H:i' }} {% if order.guest %}· مهمان{% endif %}</small>
+  {% include 'orders/_lines.html' with rows=order.lines.all total=order.subtotal %}
+  <details><summary>مشخصات تحویل</summary>{{ order.full_name }} · {{ order.phone_number }}<br>
+    {{ order.province }}، {{ order.city }}، {{ order.address }} · {{ order.postal_code }}</details>
+  {% if managing and order.status != 'cancelled' %}
+  <form method="post" action="{% url 'dashboard:process' order.pk %}">{% csrf_token %}
+    <input type="hidden" name="expected" value="{{ order.status }}">
+    {% if order.status == 'requested' %}<button name="action" value="confirm">تأیید و کسر از موجودی</button>{% endif %}
+    <details><summary>لغو سفارش</summary><button class="gs-danger" name="action" value="cancel">تأیید لغو سفارش</button></details>
+  </form>
+  {% endif %}
+</article>
+{% empty %}<article>سفارشی پیدا نشد.</article>{% endfor %}
+{% include 'website/include/_pages.html' %}
+{% endblock %}

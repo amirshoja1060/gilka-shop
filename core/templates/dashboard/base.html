@@ -1,0 +1,21 @@
+{% extends 'website/shell.html' %}
+{% load gilka_numbers %}
+{% block sidebar %}
+<aside>
+  <div class="gs-name">{{ request.user.user_profile.get_fullname|default:'کاربر گیلکا' }}</div>
+  <bdi dir="ltr">{{ request.user.phone_number }}</bdi>
+  <nav aria-label="پنل کاربری" x-data x-init="$el.querySelectorAll('a').forEach(a => { if (a.pathname === location.pathname) a.setAttribute('aria-current','page') })">
+    <a href="{% url 'dashboard:home' %}">پیشخوان</a>
+    <a href="{% url 'dashboard:orders' %}">سفارش‌های من</a>
+    <a href="{% url 'dashboard:profile' %}">ویرایش مشخصات</a>
+    {% if perms.shop.submit_product or perms.blog.submit_post or perms.shop.review_product or perms.blog.review_post %}<small>فضای فروشنده</small>{% endif %}
+    {% if perms.shop.submit_product or perms.shop.review_product %}<a href="{% url 'dashboard:mine' 'products' %}">محصولات من</a>{% endif %}
+    {% if perms.blog.submit_post or perms.blog.review_post %}<a href="{% url 'dashboard:mine' 'posts' %}">مقاله‌های من</a>{% endif %}
+    {% if perms.shop.review_product or perms.blog.review_post or perms.shop.manage_variant or perms.orders.manage_order %}<small>مدیریت گیلکا</small>{% endif %}
+    {% if perms.shop.review_product %}<a href="{% url 'dashboard:queue' 'products' %}">بررسی محصولات{% if review_counts.products %} <b class="gs-count" aria-label="{{ review_counts.products|fa_number }} در انتظار بررسی">{{ review_counts.products|fa_number }}</b>{% endif %}</a>{% endif %}
+    {% if perms.blog.review_post %}<a href="{% url 'dashboard:queue' 'posts' %}">بررسی مقاله‌ها{% if review_counts.posts %} <b class="gs-count" aria-label="{{ review_counts.posts|fa_number }} در انتظار بررسی">{{ review_counts.posts|fa_number }}</b>{% endif %}</a>{% endif %}
+    {% if perms.shop.manage_variant %}<a href="{% url 'dashboard:inventory' %}">قیمت و موجودی</a>{% endif %}
+    {% if perms.orders.manage_order %}<a href="{% url 'dashboard:manage' %}">مدیریت سفارش‌ها</a>{% endif %}
+  </nav>
+</aside>
+{% endblock %}

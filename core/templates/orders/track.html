@@ -1,0 +1,13 @@
+{% extends 'website/shell.html' %}
+{% block heading %}پیگیری سفارش مهمان{% endblock %}
+{% block page %}
+<header class="gs-hero"><small>خرید بدون حساب کاربری</small><h1>پیگیری سفارش مهمان</h1></header>
+<article>
+  <p>کد خصوصی زمان ثبت سفارش و شماره موبایل گیرنده را وارد کنید.</p>
+  <form method="post" autocomplete="off">
+    {% csrf_token %}{{ form.as_div }}
+    <div class="gs-row"><button>نمایش وضعیت</button></div>
+  </form>
+</article>
+<p>با حساب کاربری سفارش داده‌اید؟ <a class="gc-link" href="{% url 'dashboard:orders' %}">سفارش‌های من ←</a></p>
+{% endblock %}

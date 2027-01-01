@@ -1,0 +1,29 @@
+{% load gilka_numbers %}
+<div class="gc-between">
+  <span>{{ page.paginator.count|fa_number }} {% if kind == 'shop' %}محصول{% else %}مقاله{% endif %}{% if q %} برای «{{ q }}»{% endif %}</span>
+  {% if q or available or grade or category or minimum or maximum or sort %}<a class="gc-link" href="{{ request.path }}">پاک کردن فیلترها</a>{% endif %}
+</div>
+<div class="gc-grid">
+  {% for entry in page %}
+  {% if kind == 'shop' %}
+    {% include 'catalog/product_card.html' %}
+  {% else %}
+  <a class="gc-card" href="{% if kind == 'shop' %}{% url 'shop:detail' entry.pk %}{% else %}{% url 'blog:detail' entry.pk %}{% endif %}">
+    {% include 'catalog/_art.html' %}
+    <div class="gc-info">
+      <h2>{{ entry.live.title }}</h2>
+      <p>{{ entry.live.summary|default:entry.live.body|truncatechars:106 }}</p>
+      <div class="gc-between">
+        {% if kind == 'shop' %}
+          {% if entry.start_price %}<span>از <b>{{ entry.start_price|fa_number }}</b> تومان</span>{% else %}<span class="gs-pill">ناموجود</span>{% endif %}
+        {% else %}<b>خواندن مقاله</b>{% endif %}
+        <span class="gc-go" aria-hidden="true">←</span>
+      </div>
+    </div>
+  </a>
+  {% endif %}
+  {% empty %}
+  <div class="gc-empty">{% if q or available %}نتیجه‌ای پیدا نشد. عبارت کوتاه‌تری امتحان کنید یا فیلترها را بردارید.{% elif kind == 'shop' %}هنوز محصولی منتشر نشده است.{% else %}هنوز مقاله‌ای منتشر نشده است.{% endif %}</div>
+  {% endfor %}
+</div>
+{% include 'website/include/_pages.html' %}

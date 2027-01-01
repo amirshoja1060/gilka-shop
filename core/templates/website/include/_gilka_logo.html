@@ -1,0 +1,5 @@
+{% load static %}
+<img src="{% static 'images/logo2.png' %}" width="{{ size }}" height="{{ size }}" alt="" class="{{ classes }}"
+     data-fallback="{% static 'images/gilka-leaf.svg' %}" x-data
+     x-init="if ($el.complete && !$el.naturalWidth) $el.src = $el.dataset.fallback"
+     @error.once="$el.src = $el.dataset.fallback">

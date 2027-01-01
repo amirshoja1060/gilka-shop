@@ -1,0 +1,7 @@
+{% load gilka_numbers %}
+<ul class="gc-lines">
+  {% for row in rows %}
+    <li class="gc-between"><span>{{ row.title }} · {{ row.label }} × {{ row.quantity|fa_number }}</span><span>{{ row.amount|fa_number }} تومان</span></li>
+  {% endfor %}
+</ul>
+<div class="gc-total gc-between"><strong>جمع کالاها</strong><b>{{ total|fa_number }} تومان</b></div>

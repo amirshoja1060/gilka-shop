@@ -1,0 +1,19 @@
+{% extends 'dashboard/base.html' %}
+{% block heading %}{{ heading }}{% endblock %}
+{% block page %}
+<article>
+  <h1>{{ heading }}</h1>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    {% if editing and kind == 'products' %}
+      {% include 'dashboard/product_fields.html' %}
+    {% else %}{{ form.as_div }}{% endif %}
+    <div class="gs-row">
+      {% if editing %}
+      <button name="action" value="draft" class="gs-soft">ذخیره پیش‌نویس</button>
+      <button name="action" value="submit">{% if direct %}انتشار مستقیم{% else %}ارسال برای بررسی{% endif %}</button>
+      <a href="{% url 'dashboard:mine' kind %}">بازگشت</a>
+      {% else %}<button>ذخیره تغییرات</button>{% endif %}
+    </div>
+  </form>
+</article>
+{% endblock %}

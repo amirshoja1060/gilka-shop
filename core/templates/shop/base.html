@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shop/store.css' %}?v=2">
+{% endblock %}
+{% block content %}
+<main class="orchard" hx-history="false">
+  <nav class="orchard-row crumbs" aria-label="مسیر صفحه">
+    <a href="{% url 'website:index' %}">خانه</a> /
+    <a href="{% url 'shop:list' %}">فروشگاه چای</a>
+    {% if content %} / <span>{{ content.title }}</span>{% endif %}
+  </nav>
+  {% block store %}{% endblock %}
+</main>
+{% endblock %}

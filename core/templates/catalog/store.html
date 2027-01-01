@@ -1,0 +1,32 @@
+<header class="tea-banner">
+  <div>
+    <small>گیلکا · از باغ‌های گیلان</small>
+    <h1>فروشگاه چای گیلکا</h1>
+    <p>چای دلخواهت را بر اساس نوع، درجه و وزن بسته انتخاب کن.</p>
+    <a href="{% url 'orders:cart' %}">سبد خرید{% if cart %} ({{ cart|length }}){% endif %} ←</a>
+  </div>
+</header>
+<form class="tea-filters" action="{{ request.path }}" method="get" role="search"
+      hx-get="{{ request.path }}" hx-trigger="submit, input delay:350ms from:#catalog-query, change from:select, change from:#available"
+      hx-sync="this:replace" hx-replace-url="true" hx-target="#catalog-results" hx-indicator="#catalog-results">
+  <div class="tea-search">
+    <input id="catalog-query" name="q" type="search" maxlength="100" value="{{ q }}" aria-label="جستجوی چای" placeholder="نام چای، دسته یا درجه…">
+    <button>جستجو</button>
+  </div>
+  <label>دسته‌بندی<select name="category"><option value="">همه دسته‌ها</option>
+    {% for item in category_options %}<option {% if category == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+  </select></label>
+  <label>درجه<select name="grade"><option value="">همه درجه‌ها</option>
+    {% for item in grade_options %}<option {% if grade == item %}selected{% endif %}>{{ item }}</option>{% endfor %}
+  </select></label>
+  <label>از قیمت (تومان)<input name="minimum" type="number" min="0" step="1" value="{{ minimum }}" placeholder="حداقل"></label>
+  <label>تا قیمت (تومان)<input name="maximum" type="number" min="0" step="1" value="{{ maximum }}" placeholder="حداکثر"></label>
+  <label>مرتب‌سازی<select name="sort">
+    <option value="">تازه‌ترین</option>
+    <option value="low" {% if sort == 'low' %}selected{% endif %}>ارزان‌ترین</option>
+    <option value="high" {% if sort == 'high' %}selected{% endif %}>گران‌ترین</option>
+  </select></label>
+  <label class="tea-stock"><input id="available" name="available" value="1" type="checkbox" {% if available %}checked{% endif %}> فقط موجود</label>
+  <button>اعمال فیلترها</button>
+</form>
+<div id="catalog-results" aria-live="polite">{% include 'catalog/_cards.html' %}</div>

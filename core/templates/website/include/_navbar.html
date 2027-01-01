@@ -20,11 +20,12 @@
     </a>
     <nav id="gn-links" aria-label="بخش‌های سایت" :class="{'gn-open':panel==='menu'}">
       <a href="{{ home }}" {% if request.path == home %}aria-current="page"{% endif %}>خانه</a>
-      <a href="{{ home }}#gilka-teas">فروشگاه چای</a>
+      <a href="{% url 'shop:list' %}">فروشگاه چای</a>
       <a href="{{ home }}#gilka-match">چای مناسب من</a>
       <a href="{{ home }}#gilka-brew">دم‌آوری</a>
       <a href="{{ home }}#gilka-origin">داستان گیلکا</a>
-      <a href="{{ home }}#gilka-magazine">مجله</a>
+      <a href="{% url 'blog:list' %}">مجله</a>
+      <a href="{% url 'orders:track' %}">پیگیری سفارش</a>
       {% if contact_url %}<a href="{{ contact_url }}">تماس با ما</a>{% endif %}
     </nav>
     <div class="gn-tools">
@@ -59,8 +60,7 @@
               <bdi dir="ltr">{{ request.user.phone_number }}</bdi>
             </div>
           </div>
-          <!-- in link badan mishe 'dashboard:home' -->
-          <a href="{% url 'website:index' %}">حساب کاربری</a> 
+          <a href="{% url 'dashboard:home' %}">حساب کاربری</a>
           {% if orders_url %}<a href="{{ orders_url }}">سفارش‌های من</a>{% endif %}
           <form action="{% url 'accounts:logout' %}" method="post" hx-boost="false">
             {% csrf_token %}

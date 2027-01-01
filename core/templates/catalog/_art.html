@@ -1,0 +1,31 @@
+{% if content.image or entry.live.image %}
+  {% with product=content|default:entry.live %}
+    <img class="w-full object-contain rounded-box max-h-96" src="{{ product.image.url }}" alt="{{ product.image_alt|default:product.title }}">
+  {% endwith %}
+{% else %}
+<div class="gc-art" aria-hidden="true">
+  <svg viewBox="0 0 360 180" fill="none" focusable="false">
+    <circle cx="244" cy="56" r="32" fill="#f4bd52"/>
+    <path d="M0 91Q78 47 125 78T222 81T360 67V180H0Z" fill="currentColor" opacity=".12"/>
+    <path d="M0 82Q70 77 151 117T360 98V180H0Z" fill="currentColor" opacity=".23"/>
+    <path d="M0 128Q58 164 170 123T360 87V180H0Z" fill="currentColor" opacity=".45"/>
+    <g stroke="white" opacity=".5"><path d="M45 180Q204 95 360 99M98 180Q226 111 360 110M152 180Q250 126 360 123M211 180Q266 147 360 139M265 180Q301 164 360 155"/></g>
+    {% if kind == 'shop' %}
+    <ellipse cx="177" cy="157" rx="62" ry="7" fill="#132f29" opacity=".18"/>
+    <path d="M136 28H218L225 151Q200 163 129 153Z" fill="currentColor"/>
+    <path d="M218 28L225 151L232 145Z" fill="#102821"/>
+    <path d="M137 36H218M137 40H218M135 145Q174 152 219 144" stroke="#fff6d9" opacity=".55"/>
+    <rect x="148" y="56" width="59" height="72" rx="29.5" fill="#fff7e5"/>
+    <path d="M177 92Q161 92 163 77Q177 77 177 92M178 88Q173 67 194 66Q197 84 178 88" fill="currentColor"/>
+    <path d="M177 97Q180 83 188 73M177 97L168 82" stroke="#deb361" stroke-width="2"/>
+    <text x="178" y="113" fill="currentColor" text-anchor="middle" font-size="13" font-weight="bold">گیلکا</text>
+    {% else %}
+    <ellipse cx="174" cy="148" rx="83" ry="10" fill="currentColor" opacity=".68"/>
+    <path d="M225 88C282 67 266 135 212 131" stroke="#fff9ed" stroke-width="9"/>
+    <path d="M111 78Q114 147 169 147T229 78" fill="#fff9ed"/>
+    <ellipse cx="170" cy="78" rx="57" ry="11" fill="#9b4e21" stroke="#fff9ed" stroke-width="5"/>
+    <path d="M155 58C164 47 139 39 154 22M176 57C190 39 162 38 183 12M196 58C206 49 189 41 199 31" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    {% endif %}
+  </svg>
+</div>
+{% endif %}

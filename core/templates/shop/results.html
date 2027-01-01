@@ -1,0 +1,50 @@
+{% load gilka_numbers %}
+<section id="catalog-results" aria-live="polite">
+  <div class="orchard-row tally">
+    <span>{{ page.paginator.count|fa_number }} محصول{% if q %} برای «{{ q }}»{% endif %}</span>
+    {% if q or available or grade or category or minimum or maximum or sort %}
+      <a href="{{ request.path }}" hx-get="{{ request.path }}">پاک کردن فیلترها</a>
+    {% endif %}
+  </div>
+  <div class="tea-grid">
+    {% for entry in page %}
+    <article class="tea-item">
+      <a href="{% url 'shop:detail' entry.pk %}">
+        <span class="tea-photo">
+          {% if entry.live.image %}
+            <img src="{{ entry.live.image.url }}" alt="{{ entry.live.image_alt|default:entry.live.title }}" loading="lazy" decoding="async">
+          {% else %}
+            <span class="tea-photo-fallback" aria-hidden="true">{{ entry.live.title|slice:":1" }}</span>
+          {% endif %}
+        </span>
+        <small>{{ entry.live.category }}{% if entry.live.origin %} · {{ entry.live.origin }}{% endif %}</small>
+        <h2>{{ entry.live.title }}</h2>
+        <p>{{ entry.live.flavor|default:entry.live.body|truncatechars:95 }}</p>
+        <div class="orchard-row">
+          {% if entry.start_price %}<span>{% if entry.available_packs|length > 1 %}از {% endif %}<b>{{ entry.start_price|fa_number }}</b> تومان</span>
+          {% else %}<span>ناموجود</span>{% endif %}
+          <span aria-hidden="true">←</span>
+        </div>
+      </a>
+      {% if entry.available_packs %}
+      <form method="post" action="{% url 'orders:update' entry.available_packs.0.pk %}">
+        {% csrf_token %}
+        <select name="pack" aria-label="بستهٔ {{ entry.live.title }}">
+          {% for pack in entry.available_packs %}<option value="{{ pack.pk }}">{{ pack.label }} · {{ pack.price|fa_number }} تومان</option>{% endfor %}
+        </select>
+        <button class="leaf" name="action" value="add">افزودن به سبد خرید</button>
+      </form>
+      {% endif %}
+    </article>
+    {% empty %}
+    <p class="tea-empty">{% if q or grade or category or available or minimum or maximum %}چایی با این مشخصات پیدا نشد. فیلترها را تغییر دهید.{% else %}هنوز محصولی منتشر نشده است.{% endif %}</p>
+    {% endfor %}
+  </div>
+  {% if page.has_other_pages %}
+  <nav class="orchard-row pages" aria-label="صفحه‌بندی" hx-boost="true">
+    {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">→ قبلی</a>{% endif %}
+    <span>{{ page.number|fa_number }} از {{ page.paginator.num_pages|fa_number }}</span>
+    {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">بعدی ←</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

@@ -10,6 +10,7 @@
 @import "./components/_faq.css";
 @import "./components/home-finish.css";
 @import "./components/dashboard.css";
+@import "./components/commerce.css"
 
 /* 2. لود کردن پلاگین daisyUI مستقیماً در CSS */
 @plugin "daisyui" {

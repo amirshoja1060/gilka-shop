@@ -1,0 +1,56 @@
+{% extends 'dashboard/base.html' %}
+{% load gilka_numbers %}
+{% block heading %}{{ label }}‌ها{% endblock %}
+{% block page %}
+<div class="gs-hero"><small>{% if reviewing %}مدیریت انتشار{% else %}فضای فروشنده{% endif %}</small>
+  <h1>{% if reviewing %}صف بررسی {{ label }}‌ها{% else %}{{ label }}‌های من{% endif %}</h1>
+  <p>{{ page.paginator.count|fa_number }} {{ label }}{% if reviewing %} در انتظار بررسی{% endif %}</p>
+</div>
+{% if not reviewing %}<div class="gs-row"><a href="{% url 'dashboard:new' kind %}">＋ ثبت {{ label }} جدید</a></div>{% endif %}
+{% for entry in page %}
+{% with v=entry.latest %}
+<article>
+  <div class="gs-row">
+    <span class="gs-pill" data-state="{{ v.state }}">{{ v.get_state_display }}</span>
+    {% if v.removal %}<b>درخواست حذف</b>{% elif entry.live_id %}<small>نسخه منتشرشده دارد</small>{% endif %}
+  </div>
+  <h2>{{ v.title }}</h2>
+  {% if reviewing %}
+    <small>ارسال‌کننده: {{ entry.owner.user_profile.get_fullname }} · شناسه {{ entry.owner_id }}</small>
+    {% if kind == 'products' %}
+      {% if v.image %}<img class="w-32 rounded-box" src="{{ v.image.url }}" alt="{{ v.image_alt|default:v.title }}">{% endif %}
+      {% include 'catalog/_specs.html' with product=v %}
+      {% if v.price and not entry.live_id %}<p>{{ v.pack_label }} · {{ v.price }} تومان · {{ v.stock }} بسته</p>{% endif %}
+      <details><summary>نمایش در جستجو</summary>{{ v.seo_title|default:v.title }}<p>{{ v.seo_description|default:v.body|truncatechars:160 }}</p></details>
+    {% endif %}
+    {% if v.summary %}<p><strong>چکیده: </strong>{{ v.summary }}</p>{% endif %}
+    <div class="gs-text">{{ v.body|linebreaksbr }}</div>
+    {% if entry.live_id and not v.removal %}<details><summary>مقایسه با نسخه منتشرشده</summary>
+      <h3>{{ entry.live.title }}</h3><p>{{ entry.live.summary }}</p><p>{{ entry.live.body|linebreaksbr }}</p>
+    </details>{% endif %}
+    <form action="{% url 'dashboard:review' kind entry.pk %}" method="post">{% csrf_token %}
+      <input type="hidden" name="expected" value="{{ v.pk }}">
+      <label>توضیح برای فروشنده (در صورت رد، الزامی است)<textarea name="note" maxlength="500" rows="2"></textarea></label>
+      <div class="gs-row"><button name="decision" value="approve">{% if v.removal %}تأیید حذف{% else %}تأیید و انتشار{% endif %}</button>
+        <button class="gs-danger" name="decision" value="reject">رد درخواست</button></div>
+    </form>
+  {% else %}
+    {% if v.note %}<p>یادداشت مدیر: {{ v.note }}</p>{% endif %}
+    <details><summary>نمایش متن</summary>{{ v.summary }}<p>{{ v.body|linebreaksbr }}</p></details>
+    <form method="post" action="{% url 'dashboard:transition' kind entry.pk %}">{% csrf_token %}
+      <input type="hidden" name="expected" value="{{ v.pk }}">
+      {% if v.state == 'waiting' %}<button name="action" value="withdraw" class="gs-soft">پس گرفتن درخواست</button>
+      {% else %}
+        <div class="gs-row"><a href="{% url 'dashboard:edit' kind entry.pk %}">ویرایش</a></div>
+        <details><summary>حذف {{ label }}</summary>
+          <p>{% if entry.live_id %}تا تأیید مدیر، نسخه فعلی نمایش داده می‌شود.{% else %}این مورد از فهرست شما بایگانی می‌شود.{% endif %}</p>
+          <button class="gs-danger" name="action" value="remove">{% if entry.live_id %}درخواست حذف{% else %}تأیید بایگانی{% endif %}</button>
+        </details>
+      {% endif %}
+    </form>
+  {% endif %}
+</article>
+{% endwith %}
+{% empty %}<article>{% if reviewing %}درخواستی برای بررسی شما وجود ندارد.{% else %}اولین {{ label }} را اینجا ثبت کن.{% endif %}</article>{% endfor %}
+{% include 'website/include/_pages.html' %}
+{% endblock %}
